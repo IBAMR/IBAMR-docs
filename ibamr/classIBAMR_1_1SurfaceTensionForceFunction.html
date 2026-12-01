@@ -178,7 +178,12 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pro-methods">Protected Member Functions</a> &#124;
+<a href="#pro-attribs">Protected Attributes</a> &#124;
+<a href="#pri-methods">Private Member Functions</a> &#124;
+<a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="classIBAMR_1_1SurfaceTensionForceFunction-members.html">List of all members</a>  </div>
   <div class="headertitle">
 <div class="title">IBAMR::SurfaceTensionForceFunction Class Reference</div>  </div>
@@ -201,6 +206,15 @@ Inheritance diagram for IBAMR::SurfaceTensionForceFunction:</div>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a795819c32d034bd49ce620788513ed30"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a795819c32d034bd49ce620788513ed30">MaskSurfaceTensionForcePtr</a> = void(*)(int F_idx, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1HierarchyMathOps.html">IBTK::HierarchyMathOps</a> &gt; hier_math_ops, int cycle_num, double time, double current_time, double new_time, void *ctx)</td></tr>
+<tr class="memdesc:a795819c32d034bd49ce620788513ed30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to Mask surface tension force to act only on the liquid-gas interface.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#a795819c32d034bd49ce620788513ed30">More...</a><br /></td></tr>
+<tr class="separator:a795819c32d034bd49ce620788513ed30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade5ba22889dbc7ddb3ec3ca64ae0e9a3"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ade5ba22889dbc7ddb3ec3ca64ae0e9a3">ComputeSurfaceTensionCoefficientPtr</a> = void(*)(int F_idx, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1HierarchyMathOps.html">IBTK::HierarchyMathOps</a> &gt; hier_math_ops, int cycle_num, double time, double current_time, double new_time, void *ctx)</td></tr>
+<tr class="memdesc:ade5ba22889dbc7ddb3ec3ca64ae0e9a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to compute the variable surface tension coefficient.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#ade5ba22889dbc7ddb3ec3ca64ae0e9a3">More...</a><br /></td></tr>
+<tr class="separator:ade5ba22889dbc7ddb3ec3ca64ae0e9a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ad113eeccf32fd5dcee080261e2728e11"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ad113eeccf32fd5dcee080261e2728e11">SurfaceTensionForceFunction</a> (const std::string &amp;object_name, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1tbox_1_1Database.html">SAMRAI::tbox::Database</a> &gt; input_db, const <a class="el" href="classIBAMR_1_1AdvDiffHierarchyIntegrator.html">AdvDiffHierarchyIntegrator</a> *adv_diff_solver, const <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Variable.html">SAMRAI::hier::Variable</a>&lt; NDIM &gt;&gt; level_set_var)</td></tr>
@@ -227,14 +241,29 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a92d3f1f6855dd32fff4176d62f7ccd77"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a92d3f1f6855dd32fff4176d62f7ccd77">getNumberOfInterfaceCells</a> () const</td></tr>
 <tr class="memdesc:a92d3f1f6855dd32fff4176d62f7ccd77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of interface cells over which the surface tension force will be applied.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#a92d3f1f6855dd32fff4176d62f7ccd77">More...</a><br /></td></tr>
 <tr class="separator:a92d3f1f6855dd32fff4176d62f7ccd77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ffc44151adb2ff7080c4ec74864b545"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a3ffc44151adb2ff7080c4ec74864b545">isTimeDependent</a> () const override</td></tr>
+<tr class="separator:a3ffc44151adb2ff7080c4ec74864b545"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad45025325ec080cff82de9f8c49c4830"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ad45025325ec080cff82de9f8c49c4830">setDataOnPatchHierarchy</a> (int data_idx, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Variable.html">SAMRAI::hier::Variable</a>&lt; NDIM &gt;&gt; var, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchHierarchy.html">SAMRAI::hier::PatchHierarchy</a>&lt; NDIM &gt;&gt; hierarchy, double data_time, bool initial_time=false, int coarsest_ln=<a class="el" href="namespaceIBTK.html#a426852ad282d4bb75fa436e05150870d">IBTK::invalid_level_number</a>, int finest_ln=<a class="el" href="namespaceIBTK.html#a426852ad282d4bb75fa436e05150870d">IBTK::invalid_level_number</a>) override</td></tr>
+<tr class="memdesc:ad45025325ec080cff82de9f8c49c4830"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the function on the patch interiors on the specified levels of the patch hierarchy using the virtual function <a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a2c681f31c49586f17c151bb84e71ea03">setDataOnPatch()</a>.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#ad45025325ec080cff82de9f8c49c4830">More...</a><br /></td></tr>
+<tr class="separator:ad45025325ec080cff82de9f8c49c4830"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c681f31c49586f17c151bb84e71ea03"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a2c681f31c49586f17c151bb84e71ea03">setDataOnPatch</a> (int data_idx, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Variable.html">SAMRAI::hier::Variable</a>&lt; NDIM &gt;&gt; var, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt;&gt; patch, double data_time, bool initial_time=false, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchLevel.html">SAMRAI::hier::PatchLevel</a>&lt; NDIM &gt;&gt; level=<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchLevel.html">SAMRAI::hier::PatchLevel</a>&lt; NDIM &gt;&gt;(nullptr)) override</td></tr>
+<tr class="separator:a2c681f31c49586f17c151bb84e71ea03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15919193ee887d33837c4a0e8b563c4d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a15919193ee887d33837c4a0e8b563c4d">registerSurfaceTensionForceMasking</a> (<a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a795819c32d034bd49ce620788513ed30">MaskSurfaceTensionForcePtr</a> callback, void *ctx)</td></tr>
+<tr class="memdesc:a15919193ee887d33837c4a0e8b563c4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register function to limit the surface tension force.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#a15919193ee887d33837c4a0e8b563c4d">More...</a><br /></td></tr>
+<tr class="separator:a15919193ee887d33837c4a0e8b563c4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3e2d5dad3ff40b56e8e440285435724"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ad3e2d5dad3ff40b56e8e440285435724">registerSurfaceTensionCoefficientFunction</a> (<a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ade5ba22889dbc7ddb3ec3ca64ae0e9a3">ComputeSurfaceTensionCoefficientPtr</a> callback, void *ctx)</td></tr>
+<tr class="memdesc:ad3e2d5dad3ff40b56e8e440285435724"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register function to compute the variable surface tension coefficient.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#ad3e2d5dad3ff40b56e8e440285435724">More...</a><br /></td></tr>
+<tr class="separator:ad3e2d5dad3ff40b56e8e440285435724"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader">Methods to set the data.</h2></td></tr>
-<tr class="memitem:a795819c32d034bd49ce620788513ed30"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a795819c32d034bd49ce620788513ed30">MaskSurfaceTensionForcePtr</a> = void(*)(int F_idx, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1HierarchyMathOps.html">IBTK::HierarchyMathOps</a> &gt; hier_math_ops, int cycle_num, double time, double current_time, double new_time, void *ctx)</td></tr>
-<tr class="memdesc:a795819c32d034bd49ce620788513ed30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to Mask surface tension force to act only on the liquid-gas interface.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#a795819c32d034bd49ce620788513ed30">More...</a><br /></td></tr>
-<tr class="separator:a795819c32d034bd49ce620788513ed30"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ade5ba22889dbc7ddb3ec3ca64ae0e9a3"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ade5ba22889dbc7ddb3ec3ca64ae0e9a3">ComputeSurfaceTensionCoefficientPtr</a> = void(*)(int F_idx, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1HierarchyMathOps.html">IBTK::HierarchyMathOps</a> &gt; hier_math_ops, int cycle_num, double time, double current_time, double new_time, void *ctx)</td></tr>
-<tr class="memdesc:ade5ba22889dbc7ddb3ec3ca64ae0e9a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to compute the variable surface tension coefficient.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#ade5ba22889dbc7ddb3ec3ca64ae0e9a3">More...</a><br /></td></tr>
-<tr class="separator:ade5ba22889dbc7ddb3ec3ca64ae0e9a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="memitem:adf3d5a6146909c465c7ec2e370684b7b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#adf3d5a6146909c465c7ec2e370684b7b">getMinimumGhostWidth</a> (const std::string &amp;kernel_fcn)</td></tr>
+<tr class="separator:adf3d5a6146909c465c7ec2e370684b7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a766ed7c48c72330a61ca74cc0fed08c0"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a766ed7c48c72330a61ca74cc0fed08c0">addForcesOnPatchHierarchy</a> (int data_idx, double data_time)</td></tr>
+<tr class="separator:a766ed7c48c72330a61ca74cc0fed08c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pro-attribs"></a>
+Protected Attributes</h2></td></tr>
 <tr class="memitem:a270741b621d83e3e416368829f677a86"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classIBAMR_1_1AdvDiffHierarchyIntegrator.html">AdvDiffHierarchyIntegrator</a> *const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a270741b621d83e3e416368829f677a86">d_adv_diff_solver</a></td></tr>
 <tr class="separator:a270741b621d83e3e416368829f677a86"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1c183f8fa1afbdf7352724ad09ec2919"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Variable.html">SAMRAI::hier::Variable</a>&lt; NDIM &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a1c183f8fa1afbdf7352724ad09ec2919">d_ls_var</a></td></tr>
@@ -255,29 +284,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a366cc623a3462c6afebb51ca0ada6381"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a468733e075ff7f200b6fd5b2ddcc184e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1math_1_1HierarchySideDataOpsReal.html">SAMRAI::math::HierarchySideDataOpsReal</a>&lt; NDIM, double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a468733e075ff7f200b6fd5b2ddcc184e">d_hier_sc_data_ops</a></td></tr>
 <tr class="separator:a468733e075ff7f200b6fd5b2ddcc184e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab19ea37dfb7e2be15e417381e66eca63"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a795819c32d034bd49ce620788513ed30">MaskSurfaceTensionForcePtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ab19ea37dfb7e2be15e417381e66eca63">d_mask_surface_tension_force</a> = nullptr</td></tr>
-<tr class="separator:ab19ea37dfb7e2be15e417381e66eca63"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3a8a88b812c04e7c13c2a892e411ea83"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a3a8a88b812c04e7c13c2a892e411ea83">d_mask_surface_tension_force_ctx</a> = nullptr</td></tr>
-<tr class="separator:a3a8a88b812c04e7c13c2a892e411ea83"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa5992d5e476568d07f983f0b642be79b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ade5ba22889dbc7ddb3ec3ca64ae0e9a3">ComputeSurfaceTensionCoefficientPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#aa5992d5e476568d07f983f0b642be79b">d_compute_surface_tension_coef</a> = nullptr</td></tr>
-<tr class="separator:aa5992d5e476568d07f983f0b642be79b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a527ea9e725c5d84c800ecedcc498b9f8"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a527ea9e725c5d84c800ecedcc498b9f8">d_compute_surface_tension_coef_ctx</a> = nullptr</td></tr>
-<tr class="separator:a527ea9e725c5d84c800ecedcc498b9f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3ffc44151adb2ff7080c4ec74864b545"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a3ffc44151adb2ff7080c4ec74864b545">isTimeDependent</a> () const override</td></tr>
-<tr class="separator:a3ffc44151adb2ff7080c4ec74864b545"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad45025325ec080cff82de9f8c49c4830"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ad45025325ec080cff82de9f8c49c4830">setDataOnPatchHierarchy</a> (int data_idx, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Variable.html">SAMRAI::hier::Variable</a>&lt; NDIM &gt;&gt; var, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchHierarchy.html">SAMRAI::hier::PatchHierarchy</a>&lt; NDIM &gt;&gt; hierarchy, double data_time, bool initial_time=false, int coarsest_ln=<a class="el" href="namespaceIBTK.html#a426852ad282d4bb75fa436e05150870d">IBTK::invalid_level_number</a>, int finest_ln=<a class="el" href="namespaceIBTK.html#a426852ad282d4bb75fa436e05150870d">IBTK::invalid_level_number</a>) override</td></tr>
-<tr class="memdesc:ad45025325ec080cff82de9f8c49c4830"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the function on the patch interiors on the specified levels of the patch hierarchy using the virtual function <a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a2c681f31c49586f17c151bb84e71ea03">setDataOnPatch()</a>.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#ad45025325ec080cff82de9f8c49c4830">More...</a><br /></td></tr>
-<tr class="separator:ad45025325ec080cff82de9f8c49c4830"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2c681f31c49586f17c151bb84e71ea03"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a2c681f31c49586f17c151bb84e71ea03">setDataOnPatch</a> (int data_idx, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Variable.html">SAMRAI::hier::Variable</a>&lt; NDIM &gt;&gt; var, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt;&gt; patch, double data_time, bool initial_time=false, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchLevel.html">SAMRAI::hier::PatchLevel</a>&lt; NDIM &gt;&gt; level=<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchLevel.html">SAMRAI::hier::PatchLevel</a>&lt; NDIM &gt;&gt;(nullptr)) override</td></tr>
-<tr class="separator:a2c681f31c49586f17c151bb84e71ea03"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a15919193ee887d33837c4a0e8b563c4d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a15919193ee887d33837c4a0e8b563c4d">registerSurfaceTensionForceMasking</a> (<a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a795819c32d034bd49ce620788513ed30">MaskSurfaceTensionForcePtr</a> callback, void *ctx)</td></tr>
-<tr class="memdesc:a15919193ee887d33837c4a0e8b563c4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register function to limit the surface tension force.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#a15919193ee887d33837c4a0e8b563c4d">More...</a><br /></td></tr>
-<tr class="separator:a15919193ee887d33837c4a0e8b563c4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad3e2d5dad3ff40b56e8e440285435724"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ad3e2d5dad3ff40b56e8e440285435724">registerSurfaceTensionCoefficientFunction</a> (<a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ade5ba22889dbc7ddb3ec3ca64ae0e9a3">ComputeSurfaceTensionCoefficientPtr</a> callback, void *ctx)</td></tr>
-<tr class="memdesc:ad3e2d5dad3ff40b56e8e440285435724"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register function to compute the variable surface tension coefficient.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#ad3e2d5dad3ff40b56e8e440285435724">More...</a><br /></td></tr>
-<tr class="separator:ad3e2d5dad3ff40b56e8e440285435724"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adf3d5a6146909c465c7ec2e370684b7b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#adf3d5a6146909c465c7ec2e370684b7b">getMinimumGhostWidth</a> (const std::string &amp;kernel_fcn)</td></tr>
-<tr class="separator:adf3d5a6146909c465c7ec2e370684b7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-methods"></a>
+Private Member Functions</h2></td></tr>
 <tr class="memitem:af67b9e91b3a3fa1cc86017e0a4148456"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#af67b9e91b3a3fa1cc86017e0a4148456">SurfaceTensionForceFunction</a> ()=delete</td></tr>
 <tr class="memdesc:af67b9e91b3a3fa1cc86017e0a4148456"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor.  <a href="classIBAMR_1_1SurfaceTensionForceFunction.html#af67b9e91b3a3fa1cc86017e0a4148456">More...</a><br /></td></tr>
 <tr class="separator:af67b9e91b3a3fa1cc86017e0a4148456"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -297,6 +306,17 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:aef297b324afe57df892892541115c2bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a44c90228ee0718e1b420d7493ac0c967"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a44c90228ee0718e1b420d7493ac0c967">getStencilSize</a> (const std::string &amp;kernel_fcn)</td></tr>
 <tr class="separator:a44c90228ee0718e1b420d7493ac0c967"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-attribs"></a>
+Private Attributes</h2></td></tr>
+<tr class="memitem:ab19ea37dfb7e2be15e417381e66eca63"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a795819c32d034bd49ce620788513ed30">MaskSurfaceTensionForcePtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ab19ea37dfb7e2be15e417381e66eca63">d_mask_surface_tension_force</a> = nullptr</td></tr>
+<tr class="separator:ab19ea37dfb7e2be15e417381e66eca63"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a8a88b812c04e7c13c2a892e411ea83"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a3a8a88b812c04e7c13c2a892e411ea83">d_mask_surface_tension_force_ctx</a> = nullptr</td></tr>
+<tr class="separator:a3a8a88b812c04e7c13c2a892e411ea83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5992d5e476568d07f983f0b642be79b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ade5ba22889dbc7ddb3ec3ca64ae0e9a3">ComputeSurfaceTensionCoefficientPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#aa5992d5e476568d07f983f0b642be79b">d_compute_surface_tension_coef</a> = nullptr</td></tr>
+<tr class="separator:aa5992d5e476568d07f983f0b642be79b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a527ea9e725c5d84c800ecedcc498b9f8"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#a527ea9e725c5d84c800ecedcc498b9f8">d_compute_surface_tension_coef_ctx</a> = nullptr</td></tr>
+<tr class="separator:a527ea9e725c5d84c800ecedcc498b9f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader">Methods to set patch interior data.</h2></td></tr>
 <tr class="memitem:a3854a564577c40894eb918e6c737b39f"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartGridFunction.html#a3854a564577c40894eb918e6c737b39f">d_object_name</a></td></tr>
@@ -856,6 +876,45 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 <p>Get the ghost cell width of scratch data. </p>
+
+</div>
+</div>
+<a id="a766ed7c48c72330a61ca74cc0fed08c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a766ed7c48c72330a61ca74cc0fed08c0">&#9670;&nbsp;</a></span>addForcesOnPatchHierarchy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void IBAMR::SurfaceTensionForceFunction::addForcesOnPatchHierarchy </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>data_idx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>data_time</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Add other forces to the force with patch data index <code>data_idx</code> after the surface tension coefficient is applied on every patch and before the force is masked. <a class="el" href="classIBAMR_1_1SurfaceTensionForceFunction.html#ad45025325ec080cff82de9f8c49c4830" title="Evaluate the function on the patch interiors on the specified levels of the patch hierarchy using the...">setDataOnPatchHierarchy()</a> calls this function except at the initial time. The default implementation does nothing. </p>
+
+<p>Reimplemented in <a class="el" href="classIBAMR_1_1MarangoniSurfaceTensionForceFunction.html#a1421d663990491716904b93340cba896">IBAMR::MarangoniSurfaceTensionForceFunction</a>.</p>
 
 </div>
 </div>
