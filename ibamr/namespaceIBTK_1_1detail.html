@@ -189,6 +189,8 @@ Functions</h2></td></tr>
 <tr class="memitem:abb6322285f69ced12e357add7e13f507"><td class="memTemplParams" colspan="2">template&lt;typename Value , typename Function , typename... Args&gt; </td></tr>
 <tr class="memitem:abb6322285f69ced12e357add7e13f507"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1CartGridFunction.html">CartGridFunction</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceIBTK_1_1detail.html#abb6322285f69ced12e357add7e13f507">allocate_cart_grid_pointwise_function</a> (std::string object_name, <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Variable.html">SAMRAI::hier::Variable</a>&lt; NDIM &gt;&gt; var, Function &amp;&amp;function, Args &amp;&amp;... args)</td></tr>
 <tr class="separator:abb6322285f69ced12e357add7e13f507"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59476e8aecceda175ff08c432047b438"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::pair&lt; int, int &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceIBTK_1_1detail.html#a59476e8aecceda175ff08c432047b438">find_overlapping_patches</a> (<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchLevel.html">SAMRAI::hier::PatchLevel</a>&lt; NDIM &gt;&gt; level)</td></tr>
+<tr class="separator:a59476e8aecceda175ff08c432047b438"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="abb6322285f69ced12e357add7e13f507"></a>
@@ -230,6 +232,25 @@ template&lt;typename Value , typename Function , typename... Args&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a59476e8aecceda175ff08c432047b438"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59476e8aecceda175ff08c432047b438">&#9670;&nbsp;</a></span>find_overlapping_patches()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;std::pair&lt;int, int&gt; &gt; IBTK::detail::find_overlapping_patches </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchLevel.html">SAMRAI::hier::PatchLevel</a>&lt; NDIM &gt;&gt;&#160;</td>
+          <td class="paramname"><em>level</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return the lowest-numbered pair of overlapping patches of <code>level</code>, or nothing. Every processor returns the same pair. Each processor checks only its own patches and two reductions combine the results, so every processor must call this. </p>
 
 </div>
 </div>

@@ -1,0 +1,211 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>IBAMR: ibtk/include/ibtk/private/patch_level_overlaps.h File Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js", "TeX/unicode.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+   TeX: { Macros: {
+    vect: ["{\\boldsymbol{#1}}",1],
+    mat: ["{\\boldsymbol{\\mathsf{#1}}}",1],
+    dvec: ["{\\boldsymbol{\\mathsf{#1}}}",1],
+    ftens: ["{\\mathbb{#1}}",1],
+    tran: "{\\mkern-1.5mu\\mathsf{T}}",
+    invtran: "{-\\mathsf{T}}",
+    tensA: "{\\unicode{x1D63C}}",
+    tensB: "{\\unicode{x1D63D}}",
+    tensC: "{\\unicode{x1D63E}}",
+    tensD: "{\\unicode{x1D63F}}",
+    tensE: "{\\unicode{x1D640}}",
+    tensF: "{\\unicode{x1D641}}",
+    tensG: "{\\unicode{x1D642}}",
+    tensH: "{\\unicode{x1D643}}",
+    tensI: "{\\unicode{x1D644}}",
+    tensJ: "{\\unicode{x1D645}}",
+    tensK: "{\\unicode{x1D646}}",
+    tensL: "{\\unicode{x1D647}}",
+    tensM: "{\\unicode{x1D648}}",
+    tensN: "{\\unicode{x1D649}}",
+    tensO: "{\\unicode{x1D64A}}",
+    tensP: "{\\unicode{x1D64B}}",
+    tensQ: "{\\unicode{x1D64C}}",
+    tensR: "{\\unicode{x1D64D}}",
+    tensS: "{\\unicode{x1D64E}}",
+    tensT: "{\\unicode{x1D64F}}",
+    tensU: "{\\unicode{x1D650}}",
+    tensV: "{\\unicode{x1D651}}",
+    tensW: "{\\unicode{x1D652}}",
+    tensX: "{\\unicode{x1D653}}",
+    tensY: "{\\unicode{x1D654}}",
+    tensZ: "{\\unicode{x1D655}}",
+    tensa: "{\\unicode{x1D656}}",
+    tensb: "{\\unicode{x1D657}}",
+    tensc: "{\\unicode{x1D658}}",
+    tensd: "{\\unicode{x1D659}}",
+    tense: "{\\unicode{x1D65A}}",
+    tensf: "{\\unicode{x1D65B}}",
+    tensg: "{\\unicode{x1D65C}}",
+    tensh: "{\\unicode{x1D65D}}",
+    tensi: "{\\unicode{x1D65E}}",
+    tensj: "{\\unicode{x1D65F}}",
+    tensk: "{\\unicode{x1D660}}",
+    tensl: "{\\unicode{x1D661}}",
+    tensm: "{\\unicode{x1D662}}",
+    tensn: "{\\unicode{x1D663}}",
+    tenso: "{\\unicode{x1D664}}",
+    tensp: "{\\unicode{x1D665}}",
+    tensq: "{\\unicode{x1D666}}",
+    tensr: "{\\unicode{x1D667}}",
+    tenss: "{\\unicode{x1D668}}",
+    tenst: "{\\unicode{x1D669}}",
+    tensu: "{\\unicode{x1D66A}}",
+    tensv: "{\\unicode{x1D66B}}",
+    tensw: "{\\unicode{x1D66C}}",
+    tensx: "{\\unicode{x1D66D}}",
+    tensy: "{\\unicode{x1D66E}}",
+    tensz: "{\\unicode{x1D66F}}",
+    tensGamma: "{\\unicode{x1D792}}",
+    tensDelta: "{\\unicode{x1D793}}",
+    tensTheta: "{\\unicode{x1D797}}",
+    tensLambda: "{\\unicode{x1D79A}}",
+    tensXi: "{\\unicode{x1D79D}}",
+    tensPi: "{\\unicode{x1D79F}}",
+    tensSigma: "{\\unicode{x1D7A2}}",
+    tensUpsilon: "{\\unicode{x1D7A4}}",
+    tensPhi: "{\\unicode{x1D7A5}}",
+    tensPsi: "{\\unicode{x1D7A7}}",
+    tensOmega: "{\\unicode{x1D7A8}}",
+    tensalpha: "{\\unicode{x1D7AA}}",
+    tensbeta: "{\\unicode{x1D7AB}}",
+    tensgamma: "{\\unicode{x1D7AC}}",
+    tensdelta: "{\\unicode{x1D7AD}}",
+    tensvarepsilon: "{\\unicode{x1D7AE}}",
+    tenszeta: "{\\unicode{x1D7AF}}",
+    tenseta: "{\\unicode{x1D7B0}}",
+    tenstheta: "{\\unicode{x1D7B1}}",
+    tensiota: "{\\unicode{x1D7B2}}",
+    tenskappa: "{\\unicode{x1D7B3}}",
+    tenslambda: "{\\unicode{x1D7B4}}",
+    tensmu: "{\\unicode{x1D7B5}}",
+    tensnu: "{\\unicode{x1D7B6}}",
+    tensxi: "{\\unicode{x1D7B7}}",
+    tenspi: "{\\unicode{x1D7B9}}",
+    tensrho: "{\\unicode{x1D7BA}}",
+    tenssigma: "{\\unicode{x1D7BC}}",
+    tenstau: "{\\unicode{x1D7BD}}",
+    tensupsilon: "{\\unicode{x1D7BE}}",
+    tensvarphi: "{\\unicode{x1D7BF}}",
+    tenschi: "{\\unicode{x1D7C0}}",
+    tenspsi: "{\\unicode{x1D7C1}}",
+    tensomega: "{\\unicode{x1D7C2}}",
+    tensepsilon: "{\\unicode{x1D7C4}}",
+    tensvartheta: "{\\unicode{x1D7C5}}",
+    tensvarkappa: "{\\unicode{x1D7C6}}",
+    tensphi: "{\\unicode{x1D7C7}}",
+    tensvarrho: "{\\unicode{x1D7C8}}",
+    tensvarpi: "{\\unicode{x1D7C9}}",
+  } }
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">IBAMR
+   &#160;<span id="projectnumber">IBAMR version 0.20.</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'Search','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','Search');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_9667040f3db566ae351bacd984f96a3b.html">ibtk</a></li><li class="navelem"><a class="el" href="dir_94f376cc621ef217ae30873b59797594.html">include</a></li><li class="navelem"><a class="el" href="dir_58ccf9e2b28da219fa66d33c7915ba69.html">ibtk</a></li><li class="navelem"><a class="el" href="dir_da87385c177c5f1b302324a6797409f4.html">private</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle">
+<div class="title">patch_level_overlaps.h File Reference</div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;<a class="el" href="build_2ibtk_2include_2ibtk_2config_8h.html">ibtk/config.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="Pointer_8h.html">tbox/Pointer.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="PatchLevel_8h.html">PatchLevel.h</a>&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceIBTK"><td class="memItemLeft" align="right" valign="top"> &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceIBTK.html">IBTK</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceIBTK_1_1detail"><td class="memItemLeft" align="right" valign="top"> &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceIBTK_1_1detail.html">IBTK::detail</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a59476e8aecceda175ff08c432047b438"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::pair&lt; int, int &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceIBTK_1_1detail.html#a59476e8aecceda175ff08c432047b438">IBTK::detail::find_overlapping_patches</a> (<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchLevel.html">SAMRAI::hier::PatchLevel</a>&lt; NDIM &gt;&gt; level)</td></tr>
+<tr class="separator:a59476e8aecceda175ff08c432047b438"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>
