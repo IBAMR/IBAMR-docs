@@ -372,9 +372,9 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a6328d1e33c9c95429a3120a5158ace7d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a6328d1e33c9c95429a3120a5158ace7d">setDPatchDataInterpolationType</a> (<a class="el" href="namespaceIBTK.html#aca0e485ab1820bbc97d938e4131d3972">IBTK::VCInterpType</a> D_interp_type)</td></tr>
 <tr class="memdesc:a6328d1e33c9c95429a3120a5158ace7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the interpolation type to be used in computing the variable coefficient viscous Laplacian.  <a href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a6328d1e33c9c95429a3120a5158ace7d">More...</a><br /></td></tr>
 <tr class="separator:a6328d1e33c9c95429a3120a5158ace7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0deb616f8ac4f487603c137a967ff201"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a0deb616f8ac4f487603c137a967ff201">setOperatorScaling</a> (<a class="el" href="classSAMRAI_1_1tbox_1_1Array.html">SAMRAI::tbox::Array</a>&lt; double &gt; A_scale)</td></tr>
-<tr class="memdesc:a0deb616f8ac4f487603c137a967ff201"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the scaling of the viscous operator and right-hand side.  <a href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a0deb616f8ac4f487603c137a967ff201">More...</a><br /></td></tr>
-<tr class="separator:a0deb616f8ac4f487603c137a967ff201"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a967c01fbb9e57deec7ebbf088f654b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a3a967c01fbb9e57deec7ebbf088f654b">setOperatorScaling</a> (const <a class="el" href="classSAMRAI_1_1tbox_1_1Array.html">SAMRAI::tbox::Array</a>&lt; double &gt; &amp;A_scale)</td></tr>
+<tr class="memdesc:a3a967c01fbb9e57deec7ebbf088f654b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the scaling of the viscous operator and right-hand side.  <a href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a3a967c01fbb9e57deec7ebbf088f654b">More...</a><br /></td></tr>
+<tr class="separator:a3a967c01fbb9e57deec7ebbf088f654b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8d5795906ffb900b2e18bf75f6294e12"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1PoissonSolver.html">PoissonSolver</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a8d5795906ffb900b2e18bf75f6294e12">getCoarseSolver</a> ()</td></tr>
 <tr class="memdesc:a8d5795906ffb900b2e18bf75f6294e12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the coarse level solver.  <a href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a8d5795906ffb900b2e18bf75f6294e12">More...</a><br /></td></tr>
 <tr class="separator:a8d5795906ffb900b2e18bf75f6294e12"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -883,7 +883,7 @@ level solver
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Where level <code>dst_ln</code> is covered by level <code>dst_ln</code> + 1, <code>dst</code> is the restriction of <code>src</code> multiplied by the ratio of the level <code>dst_ln</code> and level <code>dst_ln</code> + 1 factors set by <a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a0deb616f8ac4f487603c137a967ff201" title="Set the scaling of the viscous operator and right-hand side.">setOperatorScaling()</a>. Elsewhere, <code>dst</code> equals <code>src</code>. The scratch data on level <code>dst_ln</code> + 1 are overwritten.</p>
+<p>Where level <code>dst_ln</code> is covered by level <code>dst_ln</code> + 1, <code>dst</code> is the restriction of <code>src</code> multiplied by the ratio of the level <code>dst_ln</code> and level <code>dst_ln</code> + 1 factors set by <a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a3a967c01fbb9e57deec7ebbf088f654b" title="Set the scaling of the viscous operator and right-hand side.">setOperatorScaling()</a>. Elsewhere, <code>dst</code> equals <code>src</code>. The scratch data on level <code>dst_ln</code> + 1 are overwritten.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">src</td><td>source residual, read on levels <code>dst_ln</code> and <code>dst_ln</code> + 1 </td></tr>
@@ -915,8 +915,8 @@ level solver
 
 </div>
 </div>
-<a id="a0deb616f8ac4f487603c137a967ff201"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0deb616f8ac4f487603c137a967ff201">&#9670;&nbsp;</a></span>setOperatorScaling()</h2>
+<a id="a3a967c01fbb9e57deec7ebbf088f654b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a967c01fbb9e57deec7ebbf088f654b">&#9670;&nbsp;</a></span>setOperatorScaling()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -924,7 +924,7 @@ level solver
         <tr>
           <td class="memname">void IBTK::VCSCViscousOpPointRelaxationFACOperator::setOperatorScaling </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classSAMRAI_1_1tbox_1_1Array.html">SAMRAI::tbox::Array</a>&lt; double &gt;&#160;</td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1tbox_1_1Array.html">SAMRAI::tbox::Array</a>&lt; double &gt; &amp;&#160;</td>
           <td class="paramname"><em>A_scale</em></td><td>)</td>
           <td></td>
         </tr>
