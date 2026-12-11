@@ -180,10 +180,6 @@ $(function() {
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#pri-types">Private Types</a> &#124;
-<a href="#pri-methods">Private Member Functions</a> &#124;
-<a href="#pri-static-methods">Static Private Member Functions</a> &#124;
-<a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="classIBTK_1_1SAMRAIDataCache-members.html">List of all members</a>  </div>
   <div class="headertitle">
 <div class="title">IBTK::SAMRAIDataCache Class Reference</div>  </div>
@@ -218,49 +214,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac45812bc63861b11734da401d3ca560b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#ac45812bc63861b11734da401d3ca560b">~SAMRAIDataCache</a> ()</td></tr>
 <tr class="memdesc:ac45812bc63861b11734da401d3ca560b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor.  <a href="classIBTK_1_1SAMRAIDataCache.html#ac45812bc63861b11734da401d3ca560b">More...</a><br /></td></tr>
 <tr class="separator:ac45812bc63861b11734da401d3ca560b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae393db0b42378f49c40879e0533e4c04"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#ae393db0b42378f49c40879e0533e4c04">setPatchHierarchy</a> (<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchHierarchy.html">SAMRAI::hier::PatchHierarchy</a>&lt; NDIM &gt;&gt; hierarchy)</td></tr>
-<tr class="memdesc:ae393db0b42378f49c40879e0533e4c04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the patch hierarchy to use in allocating patch data.  <a href="classIBTK_1_1SAMRAIDataCache.html#ae393db0b42378f49c40879e0533e4c04">More...</a><br /></td></tr>
-<tr class="separator:ae393db0b42378f49c40879e0533e4c04"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6f835ae2b00c2678560cdfa93641ab24"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a6f835ae2b00c2678560cdfa93641ab24">resetLevels</a> (int coarsest_ln, int finest_ln)</td></tr>
-<tr class="memdesc:a6f835ae2b00c2678560cdfa93641ab24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the range of patch levels over which operations occur.  <a href="classIBTK_1_1SAMRAIDataCache.html#a6f835ae2b00c2678560cdfa93641ab24">More...</a><br /></td></tr>
-<tr class="separator:a6f835ae2b00c2678560cdfa93641ab24"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4e55c7b6ea174e00a11cc1da43a0e78e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a4e55c7b6ea174e00a11cc1da43a0e78e">getCoarsestLevelNumber</a> () const</td></tr>
-<tr class="separator:a4e55c7b6ea174e00a11cc1da43a0e78e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab1288bf928352b0ca316dcf50e83cc46"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#ab1288bf928352b0ca316dcf50e83cc46">getFinestLevelNumber</a> () const</td></tr>
-<tr class="separator:ab1288bf928352b0ca316dcf50e83cc46"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9d5827dbbfa159d47bd4987667b8bd2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIBTK_1_1SAMRAIDataCache_1_1CachedPatchDataIndex.html">CachedPatchDataIndex</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a9d5827dbbfa159d47bd4987667b8bd2c">getCachedPatchDataIndex</a> (int idx)</td></tr>
-<tr class="memdesc:a9d5827dbbfa159d47bd4987667b8bd2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the cached patch data index.  <a href="classIBTK_1_1SAMRAIDataCache.html#a9d5827dbbfa159d47bd4987667b8bd2c">More...</a><br /></td></tr>
-<tr class="separator:a9d5827dbbfa159d47bd4987667b8bd2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-types"></a>
-Private Types</h2></td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader">Methods to set the hierarchy and range of levels.</h2></td></tr>
 <tr class="memitem:a93500892af78fcd9ef93976111719e81"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a93500892af78fcd9ef93976111719e81">key_type</a> = std::tuple&lt; std::type_index, int, int &gt;</td></tr>
 <tr class="memdesc:a93500892af78fcd9ef93976111719e81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Key type for looking up cached data.  <a href="classIBTK_1_1SAMRAIDataCache.html#a93500892af78fcd9ef93976111719e81">More...</a><br /></td></tr>
 <tr class="separator:a93500892af78fcd9ef93976111719e81"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-methods"></a>
-Private Member Functions</h2></td></tr>
-<tr class="memitem:a6a1bbcdca545d1a706e0e7a878d3122f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a6a1bbcdca545d1a706e0e7a878d3122f">lookupCachedPatchDataIndex</a> (int idx)</td></tr>
-<tr class="memdesc:a6a1bbcdca545d1a706e0e7a878d3122f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lookup the cached patch data index.  <a href="classIBTK_1_1SAMRAIDataCache.html#a6a1bbcdca545d1a706e0e7a878d3122f">More...</a><br /></td></tr>
-<tr class="separator:a6a1bbcdca545d1a706e0e7a878d3122f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:add9c911946f2ade9c78127bff955c37f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#add9c911946f2ade9c78127bff955c37f">restoreCachedPatchDataIndex</a> (int cached_idx)</td></tr>
-<tr class="memdesc:add9c911946f2ade9c78127bff955c37f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore the cached patch data index, to allow other to use the corresponding data.  <a href="classIBTK_1_1SAMRAIDataCache.html#add9c911946f2ade9c78127bff955c37f">More...</a><br /></td></tr>
-<tr class="separator:add9c911946f2ade9c78127bff955c37f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0a37e88ebdeb7eaaf2f63be927c1c5b4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a0a37e88ebdeb7eaaf2f63be927c1c5b4">SAMRAIDataCache</a> (const <a class="el" href="classIBTK_1_1SAMRAIDataCache.html">SAMRAIDataCache</a> &amp;from)=delete</td></tr>
-<tr class="memdesc:a0a37e88ebdeb7eaaf2f63be927c1c5b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disable the copy constructor.  <a href="classIBTK_1_1SAMRAIDataCache.html#a0a37e88ebdeb7eaaf2f63be927c1c5b4">More...</a><br /></td></tr>
-<tr class="separator:a0a37e88ebdeb7eaaf2f63be927c1c5b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af94bba9145aa2104ca9777ce0188a475"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html">SAMRAIDataCache</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#af94bba9145aa2104ca9777ce0188a475">operator=</a> (const <a class="el" href="classIBTK_1_1SAMRAIDataCache.html">SAMRAIDataCache</a> &amp;that)=delete</td></tr>
-<tr class="memdesc:af94bba9145aa2104ca9777ce0188a475"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disable the assignment operator.  <a href="classIBTK_1_1SAMRAIDataCache.html#af94bba9145aa2104ca9777ce0188a475">More...</a><br /></td></tr>
-<tr class="separator:af94bba9145aa2104ca9777ce0188a475"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-static-methods"></a>
-Static Private Member Functions</h2></td></tr>
-<tr class="memitem:a987631a84ba5df01a4a4088d45f8338d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a93500892af78fcd9ef93976111719e81">key_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a987631a84ba5df01a4a4088d45f8338d">construct_data_descriptor</a> (int idx)</td></tr>
-<tr class="memdesc:a987631a84ba5df01a4a4088d45f8338d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct the data descriptor for a given variable and patch data index.  <a href="classIBTK_1_1SAMRAIDataCache.html#a987631a84ba5df01a4a4088d45f8338d">More...</a><br /></td></tr>
-<tr class="separator:a987631a84ba5df01a4a4088d45f8338d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pri-attribs"></a>
-Private Attributes</h2></td></tr>
 <tr class="memitem:ab75f82fd023d1f7580d63183ba76e542"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchHierarchy.html">SAMRAI::hier::PatchHierarchy</a>&lt; NDIM &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#ab75f82fd023d1f7580d63183ba76e542">d_hierarchy</a></td></tr>
 <tr class="memdesc:ab75f82fd023d1f7580d63183ba76e542"><td class="mdescLeft">&#160;</td><td class="mdescRight">The patch hierarchy under consideration.  <a href="classIBTK_1_1SAMRAIDataCache.html#ab75f82fd023d1f7580d63183ba76e542">More...</a><br /></td></tr>
 <tr class="separator:ab75f82fd023d1f7580d63183ba76e542"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -278,6 +236,34 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:adfc6b34bdd8359ccd3d9761ab18e2a19"><td class="memItemLeft" align="right" valign="top">std::set&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#adfc6b34bdd8359ccd3d9761ab18e2a19">d_all_cloned_patch_data_idxs</a></td></tr>
 <tr class="memdesc:adfc6b34bdd8359ccd3d9761ab18e2a19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set of all patch data indices cloned by this object.  <a href="classIBTK_1_1SAMRAIDataCache.html#adfc6b34bdd8359ccd3d9761ab18e2a19">More...</a><br /></td></tr>
 <tr class="separator:adfc6b34bdd8359ccd3d9761ab18e2a19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae393db0b42378f49c40879e0533e4c04"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#ae393db0b42378f49c40879e0533e4c04">setPatchHierarchy</a> (<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchHierarchy.html">SAMRAI::hier::PatchHierarchy</a>&lt; NDIM &gt;&gt; hierarchy)</td></tr>
+<tr class="memdesc:ae393db0b42378f49c40879e0533e4c04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the patch hierarchy to use in allocating patch data.  <a href="classIBTK_1_1SAMRAIDataCache.html#ae393db0b42378f49c40879e0533e4c04">More...</a><br /></td></tr>
+<tr class="separator:ae393db0b42378f49c40879e0533e4c04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f835ae2b00c2678560cdfa93641ab24"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a6f835ae2b00c2678560cdfa93641ab24">resetLevels</a> (int coarsest_ln, int finest_ln)</td></tr>
+<tr class="memdesc:a6f835ae2b00c2678560cdfa93641ab24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset the range of patch levels over which operations occur.  <a href="classIBTK_1_1SAMRAIDataCache.html#a6f835ae2b00c2678560cdfa93641ab24">More...</a><br /></td></tr>
+<tr class="separator:a6f835ae2b00c2678560cdfa93641ab24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e55c7b6ea174e00a11cc1da43a0e78e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a4e55c7b6ea174e00a11cc1da43a0e78e">getCoarsestLevelNumber</a> () const</td></tr>
+<tr class="separator:a4e55c7b6ea174e00a11cc1da43a0e78e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1288bf928352b0ca316dcf50e83cc46"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#ab1288bf928352b0ca316dcf50e83cc46">getFinestLevelNumber</a> () const</td></tr>
+<tr class="separator:ab1288bf928352b0ca316dcf50e83cc46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d5827dbbfa159d47bd4987667b8bd2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIBTK_1_1SAMRAIDataCache_1_1CachedPatchDataIndex.html">CachedPatchDataIndex</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a9d5827dbbfa159d47bd4987667b8bd2c">getCachedPatchDataIndex</a> (int idx)</td></tr>
+<tr class="memdesc:a9d5827dbbfa159d47bd4987667b8bd2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the cached patch data index.  <a href="classIBTK_1_1SAMRAIDataCache.html#a9d5827dbbfa159d47bd4987667b8bd2c">More...</a><br /></td></tr>
+<tr class="separator:a9d5827dbbfa159d47bd4987667b8bd2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a1bbcdca545d1a706e0e7a878d3122f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a6a1bbcdca545d1a706e0e7a878d3122f">lookupCachedPatchDataIndex</a> (int idx)</td></tr>
+<tr class="memdesc:a6a1bbcdca545d1a706e0e7a878d3122f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lookup the cached patch data index.  <a href="classIBTK_1_1SAMRAIDataCache.html#a6a1bbcdca545d1a706e0e7a878d3122f">More...</a><br /></td></tr>
+<tr class="separator:a6a1bbcdca545d1a706e0e7a878d3122f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add9c911946f2ade9c78127bff955c37f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#add9c911946f2ade9c78127bff955c37f">restoreCachedPatchDataIndex</a> (int cached_idx)</td></tr>
+<tr class="memdesc:add9c911946f2ade9c78127bff955c37f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore the cached patch data index, to allow other to use the corresponding data.  <a href="classIBTK_1_1SAMRAIDataCache.html#add9c911946f2ade9c78127bff955c37f">More...</a><br /></td></tr>
+<tr class="separator:add9c911946f2ade9c78127bff955c37f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a37e88ebdeb7eaaf2f63be927c1c5b4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a0a37e88ebdeb7eaaf2f63be927c1c5b4">SAMRAIDataCache</a> (const <a class="el" href="classIBTK_1_1SAMRAIDataCache.html">SAMRAIDataCache</a> &amp;from)=delete</td></tr>
+<tr class="memdesc:a0a37e88ebdeb7eaaf2f63be927c1c5b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disable the copy constructor.  <a href="classIBTK_1_1SAMRAIDataCache.html#a0a37e88ebdeb7eaaf2f63be927c1c5b4">More...</a><br /></td></tr>
+<tr class="separator:a0a37e88ebdeb7eaaf2f63be927c1c5b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af94bba9145aa2104ca9777ce0188a475"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html">SAMRAIDataCache</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#af94bba9145aa2104ca9777ce0188a475">operator=</a> (const <a class="el" href="classIBTK_1_1SAMRAIDataCache.html">SAMRAIDataCache</a> &amp;that)=delete</td></tr>
+<tr class="memdesc:af94bba9145aa2104ca9777ce0188a475"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disable the assignment operator.  <a href="classIBTK_1_1SAMRAIDataCache.html#af94bba9145aa2104ca9777ce0188a475">More...</a><br /></td></tr>
+<tr class="separator:af94bba9145aa2104ca9777ce0188a475"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a987631a84ba5df01a4a4088d45f8338d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a93500892af78fcd9ef93976111719e81">key_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1SAMRAIDataCache.html#a987631a84ba5df01a4a4088d45f8338d">construct_data_descriptor</a> (int idx)</td></tr>
+<tr class="memdesc:a987631a84ba5df01a4a4088d45f8338d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct the data descriptor for a given variable and patch data index.  <a href="classIBTK_1_1SAMRAIDataCache.html#a987631a84ba5df01a4a4088d45f8338d">More...</a><br /></td></tr>
+<tr class="separator:a987631a84ba5df01a4a4088d45f8338d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Typedef Documentation</h2>
 <a id="a93500892af78fcd9ef93976111719e81"></a>
