@@ -392,7 +392,9 @@ Protected Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Get, for each part, the IB-ghosted vectors corresponding to the name <code>vec_name</code> These vectors are ghosted with values determined by <a class="el" href="classIBTK_1_1FEDataManager.html" title="Class FEDataManager coordinates data required for Lagrangian-Eulerian interaction between a Lagrangia...">IBTK::FEDataManager</a> (i.e., based on <a class="el" href="namespaceSAMRAI.html">SAMRAI</a>'s parallel partitioning).</p>
-<dl class="section note"><dt>Note</dt><dd>These vectors are managed by this object: the ghosted information will not be valid after a regrid. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>The entry for a part that is not in the part mask is <code>nullptr</code>.</dd>
+<dd>
+These vectors are managed by this object: the ghosted information will not be valid after a regrid. </dd></dl>
 
 </div>
 </div>
