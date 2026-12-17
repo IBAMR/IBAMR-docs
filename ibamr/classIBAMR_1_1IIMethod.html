@@ -474,6 +474,10 @@ Protected Attributes</h2></td></tr>
 <tr class="separator:a6dd6d93c76560bbb1f367af9aa1c4ee6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a003e831a50718993e9f8337a4b0358fd"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classIBTK_1_1SAMRAIGhostDataAccumulator.html">IBTK::SAMRAIGhostDataAccumulator</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1IIMethod.html#a003e831a50718993e9f8337a4b0358fd">d_ghost_data_accumulator</a></td></tr>
 <tr class="separator:a003e831a50718993e9f8337a4b0358fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd5d4aeb8fef49a0e3942541c8b53a6b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1xfer_1_1RefineSchedule.html">SAMRAI::xfer::RefineSchedule</a>&lt; NDIM &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1IIMethod.html#abd5d4aeb8fef49a0e3942541c8b53a6b">d_p_ghost_fill_schedule</a></td></tr>
+<tr class="separator:abd5d4aeb8fef49a0e3942541c8b53a6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebc1b9036eaeb97e6fcf01a9abfad7ce"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1IIMethod.html#aebc1b9036eaeb97e6fcf01a9abfad7ce">d_p_ghost_fill_source_idx</a> = <a class="el" href="namespaceIBTK.html#a4beed89342258cb4b5e9bc9e8bc90aaf">IBTK::invalid_index</a></td></tr>
+<tr class="separator:aebc1b9036eaeb97e6fcf01a9abfad7ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a740c2fafbe18eb9ff8b3e10621ffc5ea"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1IIMethod.html#a740c2fafbe18eb9ff8b3e10621ffc5ea">d_current_time</a> = std::numeric_limits&lt;double&gt;::quiet_NaN()</td></tr>
 <tr class="separator:a740c2fafbe18eb9ff8b3e10621ffc5ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8020224342696b21f67f5ab23902e62f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1IIMethod.html#a8020224342696b21f67f5ab23902e62f">d_new_time</a> = std::numeric_limits&lt;double&gt;::quiet_NaN()</td></tr>
@@ -1562,7 +1566,8 @@ Private Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>A wrapper to compute the interfacial pressure and fluid traction from the jumps. </p>
+<p>A wrapper to compute the interfacial pressure and fluid traction from the jumps.</p>
+<dl class="section note"><dt>Note</dt><dd>Between regrids, every call must pass the same <em>p_data_idx</em>. </dd></dl>
 
 </div>
 </div>
@@ -4941,6 +4946,50 @@ Private Member Functions</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">std::unique_ptr&lt;<a class="el" href="classIBTK_1_1SAMRAIGhostDataAccumulator.html">IBTK::SAMRAIGhostDataAccumulator</a>&gt; IBAMR::IIMethod::d_ghost_data_accumulator</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abd5d4aeb8fef49a0e3942541c8b53a6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd5d4aeb8fef49a0e3942541c8b53a6b">&#9670;&nbsp;</a></span>d_p_ghost_fill_schedule</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt;<a class="el" href="classSAMRAI_1_1xfer_1_1RefineSchedule.html">SAMRAI::xfer::RefineSchedule</a>&lt;NDIM&gt; &gt; IBAMR::IIMethod::d_p_ghost_fill_schedule</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aebc1b9036eaeb97e6fcf01a9abfad7ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebc1b9036eaeb97e6fcf01a9abfad7ce">&#9670;&nbsp;</a></span>d_p_ghost_fill_source_idx</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int IBAMR::IIMethod::d_p_ghost_fill_source_idx = <a class="el" href="namespaceIBTK.html#a4beed89342258cb4b5e9bc9e8bc90aaf">IBTK::invalid_index</a></td>
         </tr>
       </table>
   </td>

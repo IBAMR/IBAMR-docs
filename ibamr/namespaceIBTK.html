@@ -242,6 +242,9 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleDivPreservingRefine.html">CartSideDoubleDivPreservingRefine</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class <a class="el" href="classIBTK_1_1CartSideDoubleDivPreservingRefine.html" title="Class CartSideDoubleDivPreservingRefine is a concrete SAMRAI::xfer::RefinePatchStrategy which prolong...">CartSideDoubleDivPreservingRefine</a> is a concrete <a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html" title="Class RefinePatchStrategy&lt;DIM&gt; is an abstract base class that defines a Strategy pattern interface fo...">SAMRAI::xfer::RefinePatchStrategy</a> which prolongs side-centered double precision patch data via conservative linear interpolation with divergence- and curl-preserving corrections.  <a href="classIBTK_1_1CartSideDoubleDivPreservingRefine.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html">CartSideDoubleLinearRefine</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class <a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html" title="Class CartSideDoubleLinearRefine is a concrete SAMRAI::xfer::RefineOperator object that prolongs side...">CartSideDoubleLinearRefine</a> is a concrete <a class="el" href="classSAMRAI_1_1xfer_1_1RefineOperator.html">SAMRAI::xfer::RefineOperator</a> object that prolongs side-centered double precision patch data via linear interpolation in the normal direction and linear interpolation between the nearest coarse side values in each tangential direction.  <a href="classIBTK_1_1CartSideDoubleLinearRefine.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleQuadraticCFInterpolation.html">CartSideDoubleQuadraticCFInterpolation</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class <a class="el" href="classIBTK_1_1CartSideDoubleQuadraticCFInterpolation.html" title="Class CartSideDoubleQuadraticCFInterpolation is a concrete SAMRAI::xfer::RefinePatchStrategy which se...">CartSideDoubleQuadraticCFInterpolation</a> is a concrete <a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html" title="Class RefinePatchStrategy&lt;DIM&gt; is an abstract base class that defines a Strategy pattern interface fo...">SAMRAI::xfer::RefinePatchStrategy</a> which sets coarse-fine interface ghost cell values for side-centered double precision patch data via quadratic interpolation in the normal and tangential directions at coarse-fine interfaces.  <a href="classIBTK_1_1CartSideDoubleQuadraticCFInterpolation.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1143,7 +1146,7 @@ template&lt;typename T &gt; </div>
       </table>
 </div><div class="memdoc">
 <p>Eigen types have special alignment requirements and require a specific memory allocator. This is a convenience type alias for a <code>std::vector</code> with the correct allocator.</p>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000014">Deprecated:</a></b></dt><dd>This alias is no longer necessary. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000015">Deprecated:</a></b></dt><dd>This alias is no longer necessary. </dd></dl>
 
 </div>
 </div>
@@ -5238,7 +5241,7 @@ template&lt;class MultiArray &gt; </div>
 </table>
 </div><div class="memdoc">
 <p>Recent versions of <a class="el" href="namespacelibMesh.html">libMesh</a> acquired a useful function that lets us extract the DoFs corresponding to basis functions with node value functionals. This compatibility function either calls that function directly or uses our own implementation if the present <a class="el" href="namespacelibMesh.html">libMesh</a> is too old.</p>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000015">Deprecated:</a></b></dt><dd>Use DofMap::dof_indices() instead. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000016">Deprecated:</a></b></dt><dd>Use DofMap::dof_indices() instead. </dd></dl>
 
 </div>
 </div>

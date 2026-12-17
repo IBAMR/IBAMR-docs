@@ -196,24 +196,26 @@ $(function() {
 <dd><a class="anchor" id="_deprecated000009"></a>Use <a class="el" href="classIBAMR_1_1INSHierarchyIntegrator.html#a1d7a17f2a96758cfc912f29cdfae900e">getVelocityDivergenceVariable()</a> instead.  </dd>
 <dt>Member <a class="el" href="classIBAMR_1_1INSHierarchyIntegrator.html#a3519c1d326386ea21466904aeaf18925">IBAMR::INSHierarchyIntegrator::registerFluidSourceFunction</a>  (SAMRAI::tbox::Pointer&lt; IBTK::CartGridFunction &gt; Q_fcn)</dt>
 <dd><a class="anchor" id="_deprecated000008"></a>Use <a class="el" href="classIBAMR_1_1INSHierarchyIntegrator.html#a88f5d81507e31de27390dd491a785c77">registerVelocityDivergenceFunction()</a> instead.  </dd>
+<dt>Class <a class="el" href="classIBTK_1_1CartSideDoubleSpecializedLinearRefine.html">IBTK::CartSideDoubleSpecializedLinearRefine</a>  </dt>
+<dd><a class="anchor" id="_deprecated000010"></a>Use <a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html" title="Class CartSideDoubleLinearRefine is a concrete SAMRAI::xfer::RefineOperator object that prolongs side...">CartSideDoubleLinearRefine</a> instead.  </dd>
 <dt>Member <a class="el" href="namespaceIBTK.html#a4e421bc18e78027f97855673b767bdc5">IBTK::EigenAlignedVector</a>  </dt>
-<dd><a class="anchor" id="_deprecated000014"></a>This alias is no longer necessary.  </dd>
+<dd><a class="anchor" id="_deprecated000015"></a>This alias is no longer necessary.  </dd>
 <dt>Member <a class="el" href="classIBTK_1_1FEData.html#ac8354fb9ce8f55173f56703196b20911">IBTK::FEData::setEquationSystems</a>  (libMesh::EquationSystems *equation_systems, int level_number)</dt>
-<dd><a class="anchor" id="_deprecated000010"></a>The equation systems object should be set by the constructor.  </dd>
+<dd><a class="anchor" id="_deprecated000011"></a>The equation systems object should be set by the constructor.  </dd>
 <dt>Member <a class="el" href="classIBTK_1_1FEDataManager.html#a1074e8ca27c8501cf47fb03c1443e50a">IBTK::FEDataManager::buildGhostedCoordsVector</a>  (bool localize_data=true)</dt>
-<dd><a class="anchor" id="_deprecated000013"></a>Use <a class="el" href="classIBTK_1_1FEDataManager.html#a6dc97e66df1b188312235dc8b6a2c58b">buildIBGhostedVector()</a> instead.  </dd>
+<dd><a class="anchor" id="_deprecated000014"></a>Use <a class="el" href="classIBTK_1_1FEDataManager.html#a6dc97e66df1b188312235dc8b6a2c58b">buildIBGhostedVector()</a> instead.  </dd>
 <dt>Member <a class="el" href="classIBTK_1_1FEDataManager.html#a3129f3a1db8388b73d88854b7a7fe6d0">IBTK::FEDataManager::buildGhostedSolutionVector</a>  (const std::string &amp;system_name, bool localize_data=true)</dt>
-<dd><a class="anchor" id="_deprecated000012"></a>Use <a class="el" href="classIBTK_1_1FEDataManager.html#a6dc97e66df1b188312235dc8b6a2c58b">buildIBGhostedVector()</a> instead which clones a vector with the same ghost region.  </dd>
+<dd><a class="anchor" id="_deprecated000013"></a>Use <a class="el" href="classIBTK_1_1FEDataManager.html#a6dc97e66df1b188312235dc8b6a2c58b">buildIBGhostedVector()</a> instead which clones a vector with the same ghost region.  </dd>
 <dt>Member <a class="el" href="classIBTK_1_1FEDataManager.html#a7ab2051403b2a6d0038cb5792c0017e1">IBTK::FEDataManager::setEquationSystems</a>  (libMesh::EquationSystems *equation_systems, int level_number)</dt>
-<dd><a class="anchor" id="_deprecated000011"></a>This function is deprecated since the <a class="el" href="classIBTK_1_1FEData.html">FEData</a> constructor now requires an EquationSystems argument.  </dd>
+<dd><a class="anchor" id="_deprecated000012"></a>This function is deprecated since the <a class="el" href="classIBTK_1_1FEData.html">FEData</a> constructor now requires an EquationSystems argument.  </dd>
 <dt>Member <a class="el" href="namespaceIBTK.html#a6d173c9bc7d2bcd1c37c549a2075adca">IBTK::get_nodal_dof_indices</a>  (const libMesh::DofMap &amp;dof_map, const libMesh::Node *const node, const unsigned int variable_n, std::vector&lt; libMesh::dof_id_type &gt; &amp;nodal_indices)</dt>
-<dd><a class="anchor" id="_deprecated000015"></a>Use DofMap::dof_indices() instead.  </dd>
+<dd><a class="anchor" id="_deprecated000016"></a>Use DofMap::dof_indices() instead.  </dd>
 <dt>Member <a class="el" href="classIBTK_1_1LDataManager.html#aad1c394e98949baf2d46bc9a0d2d5733">IBTK::LDataManager::getWorkloadPatchDescriptorIndex</a>  () const</dt>
-<dd><a class="anchor" id="_deprecated000018"></a>This method is deprecated since, in future versions of <a class="el" href="namespaceIBAMR.html">IBAMR</a>, this value will no longer be stored and will only be available via the parent hierarchy integrator.  </dd>
+<dd><a class="anchor" id="_deprecated000019"></a>This method is deprecated since, in future versions of <a class="el" href="namespaceIBAMR.html">IBAMR</a>, this value will no longer be stored and will only be available via the parent hierarchy integrator.  </dd>
 <dt>Member <a class="el" href="classIBTK_1_1LDataManager.html#afd6faff7cdf9f08dfc1217033b18c10d">IBTK::LDataManager::registerLoadBalancer</a>  (<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; SAMRAI::mesh::LoadBalancer&lt; NDIM &gt;&gt; load_balancer, int workload_data_idx)</dt>
-<dd><a class="anchor" id="_deprecated000017"></a>This method is deprecated since the current strategy for handling non-uniform load balancing does not require that this object store a pointer to the load balancer.  </dd>
+<dd><a class="anchor" id="_deprecated000018"></a>This method is deprecated since the current strategy for handling non-uniform load balancing does not require that this object store a pointer to the load balancer.  </dd>
 <dt>Member <a class="el" href="namespaceIBTK_1_1libMeshWrappers.html#af1fb9d79ab0d67384a628066491ca57d">IBTK::libMeshWrappers::BoundingBox</a>  </dt>
-<dd><a class="anchor" id="_deprecated000016"></a>Use libMesh::BoundingBox instead. </dd>
+<dd><a class="anchor" id="_deprecated000017"></a>Use libMesh::BoundingBox instead. </dd>
 </dl>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->

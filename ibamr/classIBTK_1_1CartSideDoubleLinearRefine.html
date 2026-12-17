@@ -1,0 +1,673 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>IBAMR: IBTK::CartSideDoubleLinearRefine Class Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js", "TeX/unicode.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+   TeX: { Macros: {
+    vect: ["{\\boldsymbol{#1}}",1],
+    mat: ["{\\boldsymbol{\\mathsf{#1}}}",1],
+    dvec: ["{\\boldsymbol{\\mathsf{#1}}}",1],
+    ftens: ["{\\mathbb{#1}}",1],
+    tran: "{\\mkern-1.5mu\\mathsf{T}}",
+    invtran: "{-\\mathsf{T}}",
+    tensA: "{\\unicode{x1D63C}}",
+    tensB: "{\\unicode{x1D63D}}",
+    tensC: "{\\unicode{x1D63E}}",
+    tensD: "{\\unicode{x1D63F}}",
+    tensE: "{\\unicode{x1D640}}",
+    tensF: "{\\unicode{x1D641}}",
+    tensG: "{\\unicode{x1D642}}",
+    tensH: "{\\unicode{x1D643}}",
+    tensI: "{\\unicode{x1D644}}",
+    tensJ: "{\\unicode{x1D645}}",
+    tensK: "{\\unicode{x1D646}}",
+    tensL: "{\\unicode{x1D647}}",
+    tensM: "{\\unicode{x1D648}}",
+    tensN: "{\\unicode{x1D649}}",
+    tensO: "{\\unicode{x1D64A}}",
+    tensP: "{\\unicode{x1D64B}}",
+    tensQ: "{\\unicode{x1D64C}}",
+    tensR: "{\\unicode{x1D64D}}",
+    tensS: "{\\unicode{x1D64E}}",
+    tensT: "{\\unicode{x1D64F}}",
+    tensU: "{\\unicode{x1D650}}",
+    tensV: "{\\unicode{x1D651}}",
+    tensW: "{\\unicode{x1D652}}",
+    tensX: "{\\unicode{x1D653}}",
+    tensY: "{\\unicode{x1D654}}",
+    tensZ: "{\\unicode{x1D655}}",
+    tensa: "{\\unicode{x1D656}}",
+    tensb: "{\\unicode{x1D657}}",
+    tensc: "{\\unicode{x1D658}}",
+    tensd: "{\\unicode{x1D659}}",
+    tense: "{\\unicode{x1D65A}}",
+    tensf: "{\\unicode{x1D65B}}",
+    tensg: "{\\unicode{x1D65C}}",
+    tensh: "{\\unicode{x1D65D}}",
+    tensi: "{\\unicode{x1D65E}}",
+    tensj: "{\\unicode{x1D65F}}",
+    tensk: "{\\unicode{x1D660}}",
+    tensl: "{\\unicode{x1D661}}",
+    tensm: "{\\unicode{x1D662}}",
+    tensn: "{\\unicode{x1D663}}",
+    tenso: "{\\unicode{x1D664}}",
+    tensp: "{\\unicode{x1D665}}",
+    tensq: "{\\unicode{x1D666}}",
+    tensr: "{\\unicode{x1D667}}",
+    tenss: "{\\unicode{x1D668}}",
+    tenst: "{\\unicode{x1D669}}",
+    tensu: "{\\unicode{x1D66A}}",
+    tensv: "{\\unicode{x1D66B}}",
+    tensw: "{\\unicode{x1D66C}}",
+    tensx: "{\\unicode{x1D66D}}",
+    tensy: "{\\unicode{x1D66E}}",
+    tensz: "{\\unicode{x1D66F}}",
+    tensGamma: "{\\unicode{x1D792}}",
+    tensDelta: "{\\unicode{x1D793}}",
+    tensTheta: "{\\unicode{x1D797}}",
+    tensLambda: "{\\unicode{x1D79A}}",
+    tensXi: "{\\unicode{x1D79D}}",
+    tensPi: "{\\unicode{x1D79F}}",
+    tensSigma: "{\\unicode{x1D7A2}}",
+    tensUpsilon: "{\\unicode{x1D7A4}}",
+    tensPhi: "{\\unicode{x1D7A5}}",
+    tensPsi: "{\\unicode{x1D7A7}}",
+    tensOmega: "{\\unicode{x1D7A8}}",
+    tensalpha: "{\\unicode{x1D7AA}}",
+    tensbeta: "{\\unicode{x1D7AB}}",
+    tensgamma: "{\\unicode{x1D7AC}}",
+    tensdelta: "{\\unicode{x1D7AD}}",
+    tensvarepsilon: "{\\unicode{x1D7AE}}",
+    tenszeta: "{\\unicode{x1D7AF}}",
+    tenseta: "{\\unicode{x1D7B0}}",
+    tenstheta: "{\\unicode{x1D7B1}}",
+    tensiota: "{\\unicode{x1D7B2}}",
+    tenskappa: "{\\unicode{x1D7B3}}",
+    tenslambda: "{\\unicode{x1D7B4}}",
+    tensmu: "{\\unicode{x1D7B5}}",
+    tensnu: "{\\unicode{x1D7B6}}",
+    tensxi: "{\\unicode{x1D7B7}}",
+    tenspi: "{\\unicode{x1D7B9}}",
+    tensrho: "{\\unicode{x1D7BA}}",
+    tenssigma: "{\\unicode{x1D7BC}}",
+    tenstau: "{\\unicode{x1D7BD}}",
+    tensupsilon: "{\\unicode{x1D7BE}}",
+    tensvarphi: "{\\unicode{x1D7BF}}",
+    tenschi: "{\\unicode{x1D7C0}}",
+    tenspsi: "{\\unicode{x1D7C1}}",
+    tensomega: "{\\unicode{x1D7C2}}",
+    tensepsilon: "{\\unicode{x1D7C4}}",
+    tensvartheta: "{\\unicode{x1D7C5}}",
+    tensvarkappa: "{\\unicode{x1D7C6}}",
+    tensphi: "{\\unicode{x1D7C7}}",
+    tensvarrho: "{\\unicode{x1D7C8}}",
+    tensvarpi: "{\\unicode{x1D7C9}}",
+  } }
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">IBAMR
+   &#160;<span id="projectnumber">IBAMR version 0.20.</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'Search','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','Search');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceIBTK.html">IBTK</a></li><li class="navelem"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html">CartSideDoubleLinearRefine</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classIBTK_1_1CartSideDoubleLinearRefine-members.html">List of all members</a>  </div>
+  <div class="headertitle">
+<div class="title">IBTK::CartSideDoubleLinearRefine Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div>  </div>
+</div><!--header-->
+<div class="contents">
+
+<p>Class <a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html" title="Class CartSideDoubleLinearRefine is a concrete SAMRAI::xfer::RefineOperator object that prolongs side...">CartSideDoubleLinearRefine</a> is a concrete <a class="el" href="classSAMRAI_1_1xfer_1_1RefineOperator.html">SAMRAI::xfer::RefineOperator</a> object that prolongs side-centered double precision patch data via linear interpolation in the normal direction and linear interpolation between the nearest coarse side values in each tangential direction.  
+ <a href="classIBTK_1_1CartSideDoubleLinearRefine.html#details">More...</a></p>
+
+<p><code>#include &lt;ibtk/CartSideDoubleLinearRefine.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for IBTK::CartSideDoubleLinearRefine:</div>
+<div class="dyncontent">
+<div class="center"><img src="classIBTK_1_1CartSideDoubleLinearRefine__inherit__graph.png" border="0" usemap="#aIBTK_1_1CartSideDoubleLinearRefine_inherit__map" alt="Inheritance graph"/></div>
+<map name="aIBTK_1_1CartSideDoubleLinearRefine_inherit__map" id="aIBTK_1_1CartSideDoubleLinearRefine_inherit__map">
+<area shape="rect" title="Class CartSideDoubleLinearRefine is a concrete SAMRAI::xfer::RefineOperator object that prolongs side..." alt="" coords="19,276,221,317"/>
+<area shape="rect" href="classSAMRAI_1_1xfer_1_1RefineOperator.html" title=" " alt="" coords="13,185,227,227"/>
+<area shape="rect" href="classSAMRAI_1_1tbox_1_1DescribedClass.html" title="Base class for all objects that use run&#45;time type identification (RTTI)." alt="" coords="5,5,224,32"/>
+<area shape="rect" href="classSAMRAI_1_1xfer_1_1RefineOperator.html" title=" " alt="" coords="137,81,351,123"/>
+</map>
+<center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a078b3154921ff8dcd497265d66baf6f2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#a078b3154921ff8dcd497265d66baf6f2">CartSideDoubleLinearRefine</a> ()=default</td></tr>
+<tr class="memdesc:a078b3154921ff8dcd497265d66baf6f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor.  <a href="classIBTK_1_1CartSideDoubleLinearRefine.html#a078b3154921ff8dcd497265d66baf6f2">More...</a><br /></td></tr>
+<tr class="separator:a078b3154921ff8dcd497265d66baf6f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6639d5a768c213d284fa05197c3af43"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#ab6639d5a768c213d284fa05197c3af43">~CartSideDoubleLinearRefine</a> ()=default</td></tr>
+<tr class="memdesc:ab6639d5a768c213d284fa05197c3af43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor.  <a href="classIBTK_1_1CartSideDoubleLinearRefine.html#ab6639d5a768c213d284fa05197c3af43">More...</a><br /></td></tr>
+<tr class="separator:ab6639d5a768c213d284fa05197c3af43"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa17194d5a1e414f083b434ab158d550d"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSAMRAI_1_1xfer_1_1RefineOperator.html#aa17194d5a1e414f083b434ab158d550d">findRefineOperator</a> (const tbox::Pointer&lt; hier::Variable&lt; DIM &gt; &gt; &amp;var, const std::string &amp;op_name) const=0</td></tr>
+<tr class="separator:aa17194d5a1e414f083b434ab158d550d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8550557f48bbec1e6082e5845235f0a9"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSAMRAI_1_1xfer_1_1RefineOperator.html#a8550557f48bbec1e6082e5845235f0a9">refine</a> (hier::Patch&lt; DIM &gt; &amp;fine, const hier::Patch&lt; DIM &gt; &amp;coarse, const int dst_component, const int src_component, const hier::Box&lt; DIM &gt; &amp;fine_box, const hier::IntVector&lt; DIM &gt; &amp;ratio) const=0</td></tr>
+<tr class="separator:a8550557f48bbec1e6082e5845235f0a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader">Implementation of SAMRAI::xfer::RefineOperator interface.</h2></td></tr>
+<tr class="memitem:ab1e1afecbb05bef260760d7ddefb53e9"><td class="memItemLeft" align="right" valign="top">static const std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#ab1e1afecbb05bef260760d7ddefb53e9">s_op_name</a></td></tr>
+<tr class="separator:ab1e1afecbb05bef260760d7ddefb53e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5ca5203b7c8f9cdfb17eeaef7ed5bf9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#ae5ca5203b7c8f9cdfb17eeaef7ed5bf9">findRefineOperator</a> (const <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Variable.html">SAMRAI::hier::Variable</a>&lt; NDIM &gt;&gt; &amp;var, const std::string &amp;op_name) const override</td></tr>
+<tr class="separator:ae5ca5203b7c8f9cdfb17eeaef7ed5bf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c4766e6a7c8bf498f3167a0a514d733"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#a6c4766e6a7c8bf498f3167a0a514d733">getOperatorName</a> () const override</td></tr>
+<tr class="separator:a6c4766e6a7c8bf498f3167a0a514d733"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd3f5612e7a0ffd6da98bca9528c5ba3"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#afd3f5612e7a0ffd6da98bca9528c5ba3">getOperatorPriority</a> () const override</td></tr>
+<tr class="separator:afd3f5612e7a0ffd6da98bca9528c5ba3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb0d49d26f01a9935b7f05130d99e1ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt; NDIM &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#adb0d49d26f01a9935b7f05130d99e1ae">getStencilWidth</a> () const override</td></tr>
+<tr class="separator:adb0d49d26f01a9935b7f05130d99e1ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8749d81388f9cb3fc0f7cef9767c8efe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#a8749d81388f9cb3fc0f7cef9767c8efe">refine</a> (<a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;fine, const <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;coarse, int dst_component, int src_component, const <a class="el" href="classSAMRAI_1_1hier_1_1Box.html">SAMRAI::hier::Box</a>&lt; NDIM &gt; &amp;fine_box, const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt; NDIM &gt; &amp;ratio) const override</td></tr>
+<tr class="separator:a8749d81388f9cb3fc0f7cef9767c8efe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aedb5508287d69793e84a9621d6abd41b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#aedb5508287d69793e84a9621d6abd41b">CartSideDoubleLinearRefine</a> (const <a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html">CartSideDoubleLinearRefine</a> &amp;from)=delete</td></tr>
+<tr class="memdesc:aedb5508287d69793e84a9621d6abd41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor.  <a href="classIBTK_1_1CartSideDoubleLinearRefine.html#aedb5508287d69793e84a9621d6abd41b">More...</a><br /></td></tr>
+<tr class="separator:aedb5508287d69793e84a9621d6abd41b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7897232155267896d6f7e47be2051a0f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html">CartSideDoubleLinearRefine</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#a7897232155267896d6f7e47be2051a0f">operator=</a> (const <a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html">CartSideDoubleLinearRefine</a> &amp;that)=delete</td></tr>
+<tr class="memdesc:a7897232155267896d6f7e47be2051a0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assignment operator.  <a href="classIBTK_1_1CartSideDoubleLinearRefine.html#a7897232155267896d6f7e47be2051a0f">More...</a><br /></td></tr>
+<tr class="separator:a7897232155267896d6f7e47be2051a0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The interpolation weights are nonnegative and independent of the data, so the operator is linear in the data, does not create new extrema, and is second order accurate. It does not preserve the divergence of the coarse data; use <a class="el" href="classIBTK_1_1CartSideDoubleRT0Refine.html" title="Class CartSideDoubleRT0Refine is a concrete SAMRAI::xfer::RefineOperator object that prolongs side-ce...">CartSideDoubleRT0Refine</a> for that.</p>
+<p><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#ae5ca5203b7c8f9cdfb17eeaef7ed5bf9">findRefineOperator()</a> accepts only side variables that have an array for every axis. <a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html#a8749d81388f9cb3fc0f7cef9767c8efe">refine()</a> stops with an error if the ghost cell widths of the fine or the coarse data differ between axes.</p>
+<p>Call addSpatialRefineOperator() on the grid geometry to register this operator before looking it up. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a078b3154921ff8dcd497265d66baf6f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a078b3154921ff8dcd497265d66baf6f2">&#9670;&nbsp;</a></span>CartSideDoubleLinearRefine() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IBTK::CartSideDoubleLinearRefine::CartSideDoubleLinearRefine </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab6639d5a768c213d284fa05197c3af43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6639d5a768c213d284fa05197c3af43">&#9670;&nbsp;</a></span>~CartSideDoubleLinearRefine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IBTK::CartSideDoubleLinearRefine::~CartSideDoubleLinearRefine </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aedb5508287d69793e84a9621d6abd41b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedb5508287d69793e84a9621d6abd41b">&#9670;&nbsp;</a></span>CartSideDoubleLinearRefine() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IBTK::CartSideDoubleLinearRefine::CartSideDoubleLinearRefine </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html">CartSideDoubleLinearRefine</a> &amp;&#160;</td>
+          <td class="paramname"><em>from</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section note"><dt>Note</dt><dd>This constructor is not implemented and should not be used.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">from</td><td>The value to copy to this object. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae5ca5203b7c8f9cdfb17eeaef7ed5bf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5ca5203b7c8f9cdfb17eeaef7ed5bf9">&#9670;&nbsp;</a></span>findRefineOperator() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool IBTK::CartSideDoubleLinearRefine::findRefineOperator </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Variable.html">SAMRAI::hier::Variable</a>&lt; NDIM &gt;&gt; &amp;&#160;</td>
+          <td class="paramname"><em>var</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>op_name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return true if the refining operation matches the variable and name string identifier request; false, otherwise. </p>
+
+</div>
+</div>
+<a id="a6c4766e6a7c8bf498f3167a0a514d733"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c4766e6a7c8bf498f3167a0a514d733">&#9670;&nbsp;</a></span>getOperatorName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string&amp; IBTK::CartSideDoubleLinearRefine::getOperatorName </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return name string identifier of the refining operation. </p>
+
+<p>Implements <a class="el" href="classSAMRAI_1_1xfer_1_1RefineOperator.html#aa6a6cbce06c10fc4f36cf6a31755051a">SAMRAI::xfer::RefineOperator&lt; NDIM &gt;</a>.</p>
+
+</div>
+</div>
+<a id="afd3f5612e7a0ffd6da98bca9528c5ba3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd3f5612e7a0ffd6da98bca9528c5ba3">&#9670;&nbsp;</a></span>getOperatorPriority()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int IBTK::CartSideDoubleLinearRefine::getOperatorPriority </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return the priority of this operator relative to other refining operators. The <a class="el" href="namespaceSAMRAI.html">SAMRAI</a> transfer routines guarantee that refining operations with lower priority are performed before those with higher priority. </p>
+
+<p>Implements <a class="el" href="classSAMRAI_1_1xfer_1_1RefineOperator.html#af0ea895f593ec733acbe741a925d2552">SAMRAI::xfer::RefineOperator&lt; NDIM &gt;</a>.</p>
+
+</div>
+</div>
+<a id="adb0d49d26f01a9935b7f05130d99e1ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb0d49d26f01a9935b7f05130d99e1ae">&#9670;&nbsp;</a></span>getStencilWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt;NDIM&gt; IBTK::CartSideDoubleLinearRefine::getStencilWidth </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return the stencil width associated with the refining operator. The <a class="el" href="namespaceSAMRAI.html">SAMRAI</a> transfer routines guarantee that the source patch contains sufficient ghost cell data surrounding the interior to satisfy the stencil width requirements for each refining operator. </p>
+
+<p>Implements <a class="el" href="classSAMRAI_1_1xfer_1_1RefineOperator.html#ae448eb7eee9d55b6388434689f45caad">SAMRAI::xfer::RefineOperator&lt; NDIM &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a8749d81388f9cb3fc0f7cef9767c8efe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8749d81388f9cb3fc0f7cef9767c8efe">&#9670;&nbsp;</a></span>refine() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::CartSideDoubleLinearRefine::refine </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>coarse</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>dst_component</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>src_component</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Box.html">SAMRAI::hier::Box</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine_box</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>ratio</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Refine the source component on the coarse patch to the destination component on the fine patch, on every side of <em>fine_box</em>. The ghost box of the destination data contains <em>fine_box</em>, and the coarse patch contains enough ghost data for the stencil width. </p>
+
+</div>
+</div>
+<a id="a7897232155267896d6f7e47be2051a0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7897232155267896d6f7e47be2051a0f">&#9670;&nbsp;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html">CartSideDoubleLinearRefine</a>&amp; IBTK::CartSideDoubleLinearRefine::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIBTK_1_1CartSideDoubleLinearRefine.html">CartSideDoubleLinearRefine</a> &amp;&#160;</td>
+          <td class="paramname"><em>that</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section note"><dt>Note</dt><dd>This operator is not implemented and should not be used.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">that</td><td>The value to assign to this object.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A reference to this object. </dd></dl>
+
+</div>
+</div>
+<a id="aa17194d5a1e414f083b434ab158d550d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa17194d5a1e414f083b434ab158d550d">&#9670;&nbsp;</a></span>findRefineOperator() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool <a class="el" href="classSAMRAI_1_1xfer_1_1RefineOperator.html">SAMRAI::xfer::RefineOperator</a>&lt; DIM &gt;::findRefineOperator </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1Variable.html">hier::Variable</a>&lt; DIM &gt; &gt; &amp;&#160;</td>
+          <td class="paramname"><em>var</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>op_name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return true if the refinement operation matches the variable and name string identifier request; false, otherwise. </p>
+
+</div>
+</div>
+<a id="a8550557f48bbec1e6082e5845235f0a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8550557f48bbec1e6082e5845235f0a9">&#9670;&nbsp;</a></span>refine() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classSAMRAI_1_1xfer_1_1RefineOperator.html">SAMRAI::xfer::RefineOperator</a>&lt; DIM &gt;::refine </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">hier::Patch</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">hier::Patch</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>coarse</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&#160;</td>
+          <td class="paramname"><em>dst_component</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int&#160;</td>
+          <td class="paramname"><em>src_component</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Box.html">hier::Box</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine_box</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">hier::IntVector</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>ratio</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Refine the source component on the coarse patch to the destination component on the fine patch. The refinement operation is performed on the intersection of the destination patch and the fine box. The coarse patch is guaranteed to contain sufficient data for the stencil width of the refinement operator. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="ab1e1afecbb05bef260760d7ddefb53e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1e1afecbb05bef260760d7ddefb53e9">&#9670;&nbsp;</a></span>s_op_name</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string IBTK::CartSideDoubleLinearRefine::s_op_name</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The operator name. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>ibtk/include/ibtk/<a class="el" href="CartSideDoubleLinearRefine_8h.html">CartSideDoubleLinearRefine.h</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>
