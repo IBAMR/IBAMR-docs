@@ -600,7 +600,8 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> if the solver converged to the specified tolerances, <code>false</code> otherwise </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>true</code> if the solver converged to the specified tolerances, <code>false</code> otherwise</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>The solver stops with an error if the residual norm is not finite (KSP_DIVERGED_NANORINF), because the solution is then not usable. </dd></dl>
 
 </div>
 </div>
