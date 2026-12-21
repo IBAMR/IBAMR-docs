@@ -1086,6 +1086,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a925f529d0165b30ed0bdc51a481674ee"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceIBTK.html#a925f529d0165b30ed0bdc51a481674ee">reportPETScKSPConvergedReason</a> (const std::string &amp;object_name, const KSPConvergedReason &amp;reason, std::ostream &amp;os)</td></tr>
 <tr class="memdesc:a925f529d0165b30ed0bdc51a481674ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report the KSPConvergedReason.  <a href="namespaceIBTK.html#a925f529d0165b30ed0bdc51a481674ee">More...</a><br /></td></tr>
 <tr class="separator:a925f529d0165b30ed0bdc51a481674ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21b1a2c4d59c56059a47e81c9d3b06e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceIBTK.html#a21b1a2c4d59c56059a47e81c9d3b06e0">checkPETScKSPResidualNormIsFinite</a> (const std::string &amp;object_name, const KSPConvergedReason &amp;reason)</td></tr>
+<tr class="memdesc:a21b1a2c4d59c56059a47e81c9d3b06e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop with an error if <code>reason</code> is KSP_DIVERGED_NANORINF, i.e., the residual norm of the solver named <code>object_name</code> is NaN or infinite. Other reasons are left to the caller.  <a href="namespaceIBTK.html#a21b1a2c4d59c56059a47e81c9d3b06e0">More...</a><br /></td></tr>
+<tr class="separator:a21b1a2c4d59c56059a47e81c9d3b06e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad4b2fcc10382e4b16b66a8619f66b3a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceIBTK.html#ad4b2fcc10382e4b16b66a8619f66b3a6">reportPETScSNESConvergedReason</a> (const std::string &amp;object_name, const SNESConvergedReason &amp;reason, std::ostream &amp;os)</td></tr>
 <tr class="memdesc:ad4b2fcc10382e4b16b66a8619f66b3a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report the SNESConvergedReason.  <a href="namespaceIBTK.html#ad4b2fcc10382e4b16b66a8619f66b3a6">More...</a><br /></td></tr>
 <tr class="separator:ad4b2fcc10382e4b16b66a8619f66b3a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -5784,6 +5787,34 @@ template&lt;class MultiArray &gt; </div>
           <td></td>
           <td class="paramtype">std::ostream &amp;&#160;</td>
           <td class="paramname"><em>os</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a21b1a2c4d59c56059a47e81c9d3b06e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21b1a2c4d59c56059a47e81c9d3b06e0">&#9670;&nbsp;</a></span>checkPETScKSPResidualNormIsFinite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::checkPETScKSPResidualNormIsFinite </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>object_name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const KSPConvergedReason &amp;&#160;</td>
+          <td class="paramname"><em>reason</em>&#160;</td>
         </tr>
         <tr>
           <td></td>

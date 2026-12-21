@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['xdr_11581',['XDR',['../structXDR.html',1,'']]],
-  ['xdrstream_11582',['XDRStream',['../classSAMRAI_1_1tbox_1_1XDRStream.html',1,'SAMRAI::tbox']]],
-  ['xspringspec_11583',['XSpringSpec',['../structIBAMR_1_1IBRedundantInitializer_1_1XSpringSpec.html',1,'IBAMR::IBRedundantInitializer']]]
+  ['xdr_11582',['XDR',['../structXDR.html',1,'']]],
+  ['xdrstream_11583',['XDRStream',['../classSAMRAI_1_1tbox_1_1XDRStream.html',1,'SAMRAI::tbox']]],
+  ['xspringspec_11584',['XSpringSpec',['../structIBAMR_1_1IBRedundantInitializer_1_1XSpringSpec.html',1,'IBAMR::IBRedundantInitializer']]]
 ];

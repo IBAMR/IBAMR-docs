@@ -910,7 +910,8 @@ check_preconditioner_linearity = FALSE  // see below
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="classIBTK_1_1PETScKrylovLinearSolver.html#ae36404a55e88a5530118720a5388ced6" title="Compute hierarchy dependent data required for solving .">initializeSolverState</a> </dd>
 <dd>
 <a class="el" href="classIBTK_1_1PETScKrylovLinearSolver.html#a3d64402662ba7250f80b35b4618fa236" title="Remove all hierarchy dependent data allocated by initializeSolverState().">deallocateSolverState</a></dd></dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> if the solver converged to the specified tolerances, <code>false</code> otherwise </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><code>true</code> if the solver converged to the specified tolerances, <code>false</code> otherwise</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>The solver stops with an error if the residual norm is not finite (KSP_DIVERGED_NANORINF), because the solution is then not usable. </dd></dl>
 
 <p>Implements <a class="el" href="classIBTK_1_1GeneralSolver.html#a8c006d4a74c8860ef66b095ee93a51e6">IBTK::GeneralSolver</a>.</p>
 
