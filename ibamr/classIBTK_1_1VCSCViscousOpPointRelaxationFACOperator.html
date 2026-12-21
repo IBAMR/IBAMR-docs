@@ -274,6 +274,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:afb53fa943d5383ffe0400dec8e8908a1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#afb53fa943d5383ffe0400dec8e8908a1">setToZero</a> (<a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;vec, int level_num) override</td></tr>
 <tr class="memdesc:afb53fa943d5383ffe0400dec8e8908a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zero the supplied vector.  <a href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#afb53fa943d5383ffe0400dec8e8908a1">More...</a><br /></td></tr>
 <tr class="separator:afb53fa943d5383ffe0400dec8e8908a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d1c56582a0f9be4a0d825229e098471"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#a9d1c56582a0f9be4a0d825229e098471">restrictResidual</a> (const <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;src, <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;dst, int dst_ln) override</td></tr>
+<tr class="memdesc:a9d1c56582a0f9be4a0d825229e098471"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restrict the residual quantity to the specified level from the next finer level.  <a href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#a9d1c56582a0f9be4a0d825229e098471">More...</a><br /></td></tr>
+<tr class="separator:a9d1c56582a0f9be4a0d825229e098471"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a875e0d2e54df32a8aea2f18999cc3efe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#a875e0d2e54df32a8aea2f18999cc3efe">prolongError</a> (const <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;src, <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;dst, int dst_ln) override</td></tr>
 <tr class="memdesc:a875e0d2e54df32a8aea2f18999cc3efe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prolong the error quantity to the specified level from the next coarser level.  <a href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#a875e0d2e54df32a8aea2f18999cc3efe">More...</a><br /></td></tr>
 <tr class="separator:a875e0d2e54df32a8aea2f18999cc3efe"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -358,22 +361,17 @@ Protected Attributes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader">Implementation of FACPreconditionerStrategy interface.</h2></td></tr>
 <tr class="memitem:ae69f679f31e6b1cc3a68ef02be2c53a9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceIBTK.html#aca0e485ab1820bbc97d938e4131d3972">IBTK::VCInterpType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#ae69f679f31e6b1cc3a68ef02be2c53a9">d_D_interp_type</a></td></tr>
 <tr class="separator:ae69f679f31e6b1cc3a68ef02be2c53a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a48a8a605f704ec6a8a9cc95aa2b4eff4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Array.html">SAMRAI::tbox::Array</a>&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a48a8a605f704ec6a8a9cc95aa2b4eff4">d_A_scale</a></td></tr>
-<tr class="separator:a48a8a605f704ec6a8a9cc95aa2b4eff4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a97e6a9d8247f3681a8d0e1820897b965"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a97e6a9d8247f3681a8d0e1820897b965">smoothError</a> (<a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;error, <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;residual, int level_num, int num_sweeps, bool performing_pre_sweeps, bool performing_post_sweeps) override</td></tr>
 <tr class="memdesc:a97e6a9d8247f3681a8d0e1820897b965"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform a given number of relaxations on the error.  <a href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a97e6a9d8247f3681a8d0e1820897b965">More...</a><br /></td></tr>
 <tr class="separator:a97e6a9d8247f3681a8d0e1820897b965"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a950ae8728b5deb820a6f49e71ac2b4ee"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a950ae8728b5deb820a6f49e71ac2b4ee">computeResidual</a> (<a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;residual, <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;solution, const <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;rhs, int coarsest_level_num, int finest_level_num) override</td></tr>
 <tr class="memdesc:a950ae8728b5deb820a6f49e71ac2b4ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute composite grid residual on the specified range of levels.  <a href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a950ae8728b5deb820a6f49e71ac2b4ee">More...</a><br /></td></tr>
 <tr class="separator:a950ae8728b5deb820a6f49e71ac2b4ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7b87227dea252e96be5011d6e4769c8a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a7b87227dea252e96be5011d6e4769c8a">restrictResidual</a> (const <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;src, <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;dst, int dst_ln) override</td></tr>
-<tr class="memdesc:a7b87227dea252e96be5011d6e4769c8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restrict the residual quantity to the specified level from the next finer level.  <a href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a7b87227dea252e96be5011d6e4769c8a">More...</a><br /></td></tr>
-<tr class="separator:a7b87227dea252e96be5011d6e4769c8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6328d1e33c9c95429a3120a5158ace7d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a6328d1e33c9c95429a3120a5158ace7d">setDPatchDataInterpolationType</a> (<a class="el" href="namespaceIBTK.html#aca0e485ab1820bbc97d938e4131d3972">IBTK::VCInterpType</a> D_interp_type)</td></tr>
 <tr class="memdesc:a6328d1e33c9c95429a3120a5158ace7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the interpolation type to be used in computing the variable coefficient viscous Laplacian.  <a href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a6328d1e33c9c95429a3120a5158ace7d">More...</a><br /></td></tr>
 <tr class="separator:a6328d1e33c9c95429a3120a5158ace7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3a967c01fbb9e57deec7ebbf088f654b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a3a967c01fbb9e57deec7ebbf088f654b">setOperatorScaling</a> (const <a class="el" href="classSAMRAI_1_1tbox_1_1Array.html">SAMRAI::tbox::Array</a>&lt; double &gt; &amp;A_scale)</td></tr>
-<tr class="memdesc:a3a967c01fbb9e57deec7ebbf088f654b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the scaling of the viscous operator and right-hand side.  <a href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a3a967c01fbb9e57deec7ebbf088f654b">More...</a><br /></td></tr>
+<tr class="memdesc:a3a967c01fbb9e57deec7ebbf088f654b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the operator scale factors of the levels.  <a href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a3a967c01fbb9e57deec7ebbf088f654b">More...</a><br /></td></tr>
 <tr class="separator:a3a967c01fbb9e57deec7ebbf088f654b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8d5795906ffb900b2e18bf75f6294e12"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1PoissonSolver.html">PoissonSolver</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a8d5795906ffb900b2e18bf75f6294e12">getCoarseSolver</a> ()</td></tr>
 <tr class="memdesc:a8d5795906ffb900b2e18bf75f6294e12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the coarse level solver.  <a href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a8d5795906ffb900b2e18bf75f6294e12">More...</a><br /></td></tr>
@@ -844,59 +842,6 @@ level solver
 
 </div>
 </div>
-<a id="a7b87227dea252e96be5011d6e4769c8a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7b87227dea252e96be5011d6e4769c8a">&#9670;&nbsp;</a></span>restrictResidual()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void IBTK::VCSCViscousOpPointRelaxationFACOperator::restrictResidual </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;&#160;</td>
-          <td class="paramname"><em>src</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;&#160;</td>
-          <td class="paramname"><em>dst</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>dst_ln</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Where level <code>dst_ln</code> is covered by level <code>dst_ln</code> + 1, <code>dst</code> is the restriction of <code>src</code> multiplied by the ratio of the level <code>dst_ln</code> and level <code>dst_ln</code> + 1 factors set by <a class="el" href="classIBTK_1_1VCSCViscousOpPointRelaxationFACOperator.html#a3a967c01fbb9e57deec7ebbf088f654b" title="Set the scaling of the viscous operator and right-hand side.">setOperatorScaling()</a>. Elsewhere, <code>dst</code> equals <code>src</code>. The scratch data on level <code>dst_ln</code> + 1 are overwritten.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">src</td><td>source residual, read on levels <code>dst_ln</code> and <code>dst_ln</code> + 1 </td></tr>
-    <tr><td class="paramname">dst</td><td>destination residual, written on level <code>dst_ln</code> </td></tr>
-    <tr><td class="paramname">dst_ln</td><td>destination (coarser) level number </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p>Reimplemented from <a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#a9d1c56582a0f9be4a0d825229e098471">IBTK::PoissonFACPreconditionerStrategy</a>.</p>
-
-</div>
-</div>
 <a id="a6328d1e33c9c95429a3120a5158ace7d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6328d1e33c9c95429a3120a5158ace7d">&#9670;&nbsp;</a></span>setDPatchDataInterpolationType()</h2>
 
@@ -930,6 +875,7 @@ level solver
         </tr>
       </table>
 </div><div class="memdoc">
+<p>The scale factor must be the same on every level, so the factors do not affect the restriction of the residual. The function reports an error if the entries of <code>A_scale</code> differ and otherwise has no effect. </p>
 
 </div>
 </div>
@@ -1397,6 +1343,58 @@ level solver
 </div><div class="memdoc">
 
 <p>Implements <a class="el" href="classIBTK_1_1FACPreconditionerStrategy.html#a24d27e0a23964c2dc4861c2f855de83b">IBTK::FACPreconditionerStrategy</a>.</p>
+
+</div>
+</div>
+<a id="a9d1c56582a0f9be4a0d825229e098471"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d1c56582a0f9be4a0d825229e098471">&#9670;&nbsp;</a></span>restrictResidual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::PoissonFACPreconditionerStrategy::restrictResidual </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;&#160;</td>
+          <td class="paramname"><em>src</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;&#160;</td>
+          <td class="paramname"><em>dst</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>dst_ln</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">src</td><td>source residual </td></tr>
+    <tr><td class="paramname">dst</td><td>destination residual </td></tr>
+    <tr><td class="paramname">dst_ln</td><td>destination level number </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implements <a class="el" href="classIBTK_1_1FACPreconditionerStrategy.html#a168f159bc2cad7c3341221908fbb4216">IBTK::FACPreconditionerStrategy</a>.</p>
 
 </div>
 </div>
@@ -2109,28 +2107,6 @@ level solver
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="namespaceIBTK.html#aca0e485ab1820bbc97d938e4131d3972">IBTK::VCInterpType</a> IBTK::VCSCViscousOpPointRelaxationFACOperator::d_D_interp_type</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a48a8a605f704ec6a8a9cc95aa2b4eff4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48a8a605f704ec6a8a9cc95aa2b4eff4">&#9670;&nbsp;</a></span>d_A_scale</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classSAMRAI_1_1tbox_1_1Array.html">SAMRAI::tbox::Array</a>&lt;double&gt; IBTK::VCSCViscousOpPointRelaxationFACOperator::d_A_scale</td>
         </tr>
       </table>
   </td>
