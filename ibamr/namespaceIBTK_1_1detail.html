@@ -193,6 +193,9 @@ Functions</h2></td></tr>
 <tr class="separator:abb6322285f69ced12e357add7e13f507"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a59476e8aecceda175ff08c432047b438"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::pair&lt; int, int &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceIBTK_1_1detail.html#a59476e8aecceda175ff08c432047b438">find_overlapping_patches</a> (<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchLevel.html">SAMRAI::hier::PatchLevel</a>&lt; NDIM &gt;&gt; level)</td></tr>
 <tr class="separator:a59476e8aecceda175ff08c432047b438"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d9e92736e070f01703dc4f1f5b8b34e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceIBTK_1_1detail.html#a6d9e92736e070f01703dc4f1f5b8b34e">register_ibtk_transfer_operators</a> (<a class="el" href="classSAMRAI_1_1geom_1_1CartesianGridGeometry.html">SAMRAI::geom::CartesianGridGeometry</a>&lt; NDIM &gt; &amp;geometry)</td></tr>
+<tr class="memdesc:a6d9e92736e070f01703dc4f1f5b8b34e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register the <a class="el" href="namespaceIBTK.html">IBTK</a> coarsen and refine operators (cubic cell and side coarsening, RT0 side coarsening, and RT0 side refinement) with <em>geometry</em>.  <a href="namespaceIBTK_1_1detail.html#a6d9e92736e070f01703dc4f1f5b8b34e">More...</a><br /></td></tr>
+<tr class="separator:a6d9e92736e070f01703dc4f1f5b8b34e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a0d054bf88c369b515dcade49a33933f1"></a>
@@ -272,6 +275,25 @@ template&lt;typename Value , typename Function , typename... Args&gt; </div>
       </table>
 </div><div class="memdoc">
 <p>Return the lowest-numbered pair of overlapping patches of <code>level</code>, or nothing. Every processor returns the same pair. Each processor checks only its own patches and two reductions combine the results, so every processor must call this. </p>
+
+</div>
+</div>
+<a id="a6d9e92736e070f01703dc4f1f5b8b34e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d9e92736e070f01703dc4f1f5b8b34e">&#9670;&nbsp;</a></span>register_ibtk_transfer_operators()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::register_ibtk_transfer_operators </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1geom_1_1CartesianGridGeometry.html">SAMRAI::geom::CartesianGridGeometry</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>geometry</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Further calls on the same geometry do nothing. </p>
 
 </div>
 </div>
