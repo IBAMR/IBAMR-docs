@@ -1,0 +1,268 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>IBAMR: IBTK::detail::CoarseFineGhostFill::Component Struct Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js", "TeX/unicode.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+   TeX: { Macros: {
+    vect: ["{\\boldsymbol{#1}}",1],
+    mat: ["{\\boldsymbol{\\mathsf{#1}}}",1],
+    dvec: ["{\\boldsymbol{\\mathsf{#1}}}",1],
+    ftens: ["{\\mathbb{#1}}",1],
+    tran: "{\\mkern-1.5mu\\mathsf{T}}",
+    invtran: "{-\\mathsf{T}}",
+    tensA: "{\\unicode{x1D63C}}",
+    tensB: "{\\unicode{x1D63D}}",
+    tensC: "{\\unicode{x1D63E}}",
+    tensD: "{\\unicode{x1D63F}}",
+    tensE: "{\\unicode{x1D640}}",
+    tensF: "{\\unicode{x1D641}}",
+    tensG: "{\\unicode{x1D642}}",
+    tensH: "{\\unicode{x1D643}}",
+    tensI: "{\\unicode{x1D644}}",
+    tensJ: "{\\unicode{x1D645}}",
+    tensK: "{\\unicode{x1D646}}",
+    tensL: "{\\unicode{x1D647}}",
+    tensM: "{\\unicode{x1D648}}",
+    tensN: "{\\unicode{x1D649}}",
+    tensO: "{\\unicode{x1D64A}}",
+    tensP: "{\\unicode{x1D64B}}",
+    tensQ: "{\\unicode{x1D64C}}",
+    tensR: "{\\unicode{x1D64D}}",
+    tensS: "{\\unicode{x1D64E}}",
+    tensT: "{\\unicode{x1D64F}}",
+    tensU: "{\\unicode{x1D650}}",
+    tensV: "{\\unicode{x1D651}}",
+    tensW: "{\\unicode{x1D652}}",
+    tensX: "{\\unicode{x1D653}}",
+    tensY: "{\\unicode{x1D654}}",
+    tensZ: "{\\unicode{x1D655}}",
+    tensa: "{\\unicode{x1D656}}",
+    tensb: "{\\unicode{x1D657}}",
+    tensc: "{\\unicode{x1D658}}",
+    tensd: "{\\unicode{x1D659}}",
+    tense: "{\\unicode{x1D65A}}",
+    tensf: "{\\unicode{x1D65B}}",
+    tensg: "{\\unicode{x1D65C}}",
+    tensh: "{\\unicode{x1D65D}}",
+    tensi: "{\\unicode{x1D65E}}",
+    tensj: "{\\unicode{x1D65F}}",
+    tensk: "{\\unicode{x1D660}}",
+    tensl: "{\\unicode{x1D661}}",
+    tensm: "{\\unicode{x1D662}}",
+    tensn: "{\\unicode{x1D663}}",
+    tenso: "{\\unicode{x1D664}}",
+    tensp: "{\\unicode{x1D665}}",
+    tensq: "{\\unicode{x1D666}}",
+    tensr: "{\\unicode{x1D667}}",
+    tenss: "{\\unicode{x1D668}}",
+    tenst: "{\\unicode{x1D669}}",
+    tensu: "{\\unicode{x1D66A}}",
+    tensv: "{\\unicode{x1D66B}}",
+    tensw: "{\\unicode{x1D66C}}",
+    tensx: "{\\unicode{x1D66D}}",
+    tensy: "{\\unicode{x1D66E}}",
+    tensz: "{\\unicode{x1D66F}}",
+    tensGamma: "{\\unicode{x1D792}}",
+    tensDelta: "{\\unicode{x1D793}}",
+    tensTheta: "{\\unicode{x1D797}}",
+    tensLambda: "{\\unicode{x1D79A}}",
+    tensXi: "{\\unicode{x1D79D}}",
+    tensPi: "{\\unicode{x1D79F}}",
+    tensSigma: "{\\unicode{x1D7A2}}",
+    tensUpsilon: "{\\unicode{x1D7A4}}",
+    tensPhi: "{\\unicode{x1D7A5}}",
+    tensPsi: "{\\unicode{x1D7A7}}",
+    tensOmega: "{\\unicode{x1D7A8}}",
+    tensalpha: "{\\unicode{x1D7AA}}",
+    tensbeta: "{\\unicode{x1D7AB}}",
+    tensgamma: "{\\unicode{x1D7AC}}",
+    tensdelta: "{\\unicode{x1D7AD}}",
+    tensvarepsilon: "{\\unicode{x1D7AE}}",
+    tenszeta: "{\\unicode{x1D7AF}}",
+    tenseta: "{\\unicode{x1D7B0}}",
+    tenstheta: "{\\unicode{x1D7B1}}",
+    tensiota: "{\\unicode{x1D7B2}}",
+    tenskappa: "{\\unicode{x1D7B3}}",
+    tenslambda: "{\\unicode{x1D7B4}}",
+    tensmu: "{\\unicode{x1D7B5}}",
+    tensnu: "{\\unicode{x1D7B6}}",
+    tensxi: "{\\unicode{x1D7B7}}",
+    tenspi: "{\\unicode{x1D7B9}}",
+    tensrho: "{\\unicode{x1D7BA}}",
+    tenssigma: "{\\unicode{x1D7BC}}",
+    tenstau: "{\\unicode{x1D7BD}}",
+    tensupsilon: "{\\unicode{x1D7BE}}",
+    tensvarphi: "{\\unicode{x1D7BF}}",
+    tenschi: "{\\unicode{x1D7C0}}",
+    tenspsi: "{\\unicode{x1D7C1}}",
+    tensomega: "{\\unicode{x1D7C2}}",
+    tensepsilon: "{\\unicode{x1D7C4}}",
+    tensvartheta: "{\\unicode{x1D7C5}}",
+    tensvarkappa: "{\\unicode{x1D7C6}}",
+    tensphi: "{\\unicode{x1D7C7}}",
+    tensvarrho: "{\\unicode{x1D7C8}}",
+    tensvarpi: "{\\unicode{x1D7C9}}",
+  } }
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">IBAMR
+   &#160;<span id="projectnumber">IBAMR version 0.20.</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'Search','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','Search');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceIBTK.html">IBTK</a></li><li class="navelem"><a class="el" href="namespaceIBTK_1_1detail.html">detail</a></li><li class="navelem"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">CoarseFineGhostFill</a></li><li class="navelem"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component-members.html">List of all members</a>  </div>
+  <div class="headertitle">
+<div class="title">IBTK::detail::CoarseFineGhostFill::Component Struct Reference</div>  </div>
+</div><!--header-->
+<div class="contents">
+
+<p>One component: the interpolation object for its data layout, the patch data index to which the object is bound, and the stored values on the boundary fill boxes of the coarse-fine boundary of each local patch of each level, indexed by level number and local patch counter.  
+</p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a045d9bba5d1838335340e1fd502678cc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html#a045d9bba5d1838335340e1fd502678cc">is_side_data</a> = false</td></tr>
+<tr class="separator:a045d9bba5d1838335340e1fd502678cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e9ced0adb9159cb65346812a0ba21a1"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classIBTK_1_1CoarseFineBoundaryRefinePatchStrategy.html">CoarseFineBoundaryRefinePatchStrategy</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html#a7e9ced0adb9159cb65346812a0ba21a1">backend</a></td></tr>
+<tr class="separator:a7e9ced0adb9159cb65346812a0ba21a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59fe66e3ede3f81d908cfe2740050ba2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html#a59fe66e3ede3f81d908cfe2740050ba2">bound_idx</a> = <a class="el" href="namespaceIBTK.html#a4beed89342258cb4b5e9bc9e8bc90aaf">invalid_index</a></td></tr>
+<tr class="separator:a59fe66e3ede3f81d908cfe2740050ba2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a593fa03653ec11627b9ac741c31e461e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; std::vector&lt; <a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1StoredCoarseFineBoundaryValues.html">StoredCoarseFineBoundaryValues</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html#a593fa03653ec11627b9ac741c31e461e">stored_cf_boundary_values</a></td></tr>
+<tr class="separator:a593fa03653ec11627b9ac741c31e461e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a045d9bba5d1838335340e1fd502678cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a045d9bba5d1838335340e1fd502678cc">&#9670;&nbsp;</a></span>is_side_data</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool IBTK::detail::CoarseFineGhostFill::Component::is_side_data = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7e9ced0adb9159cb65346812a0ba21a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e9ced0adb9159cb65346812a0ba21a1">&#9670;&nbsp;</a></span>backend</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classIBTK_1_1CoarseFineBoundaryRefinePatchStrategy.html">CoarseFineBoundaryRefinePatchStrategy</a>&gt; IBTK::detail::CoarseFineGhostFill::Component::backend</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a59fe66e3ede3f81d908cfe2740050ba2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59fe66e3ede3f81d908cfe2740050ba2">&#9670;&nbsp;</a></span>bound_idx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int IBTK::detail::CoarseFineGhostFill::Component::bound_idx = <a class="el" href="namespaceIBTK.html#a4beed89342258cb4b5e9bc9e8bc90aaf">invalid_index</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a593fa03653ec11627b9ac741c31e461e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a593fa03653ec11627b9ac741c31e461e">&#9670;&nbsp;</a></span>stored_cf_boundary_values</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::vector&lt;std::vector&lt;<a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1StoredCoarseFineBoundaryValues.html">StoredCoarseFineBoundaryValues</a>&gt; &gt; &gt; IBTK::detail::CoarseFineGhostFill::Component::stored_cf_boundary_values</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>ibtk/include/ibtk/private/<a class="el" href="CoarseFineGhostFill_8h.html">CoarseFineGhostFill.h</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>

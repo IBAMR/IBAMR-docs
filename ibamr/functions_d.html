@@ -939,12 +939,6 @@ $(function() {
 <li>d_centroid_pressure_values
 : <a class="el" href="classIBAMR_1_1IBFEInstrumentPanel.html#a5b29e878027b70985b72d7f611bc40f4">IBAMR::IBFEInstrumentPanel</a>
 </li>
-<li>d_cf_bdry_op
-: <a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#afb9640e782b0447f770313f08e42f796">IBTK::PoissonFACPreconditionerStrategy</a>
-</li>
-<li>d_cf_bdry_ops
-: <a class="el" href="classIBTK_1_1HierarchyGhostCellInterpolation.html#a1c6bbf803334d499c51d99af419395e3">IBTK::HierarchyGhostCellInterpolation</a>
-</li>
 <li>d_cf_boundary
 : <a class="el" href="classIBAMR_1_1STSMassFluxIntegrator.html#a8785b72dff03a128e7c39cb38fd97f39">IBAMR::STSMassFluxIntegrator</a>
 , <a class="el" href="classIBTK_1_1CartCellDoubleLinearCFInterpolation.html#a975423c78964bfa907e3fa91f9c61b86">IBTK::CartCellDoubleLinearCFInterpolation</a>
@@ -955,8 +949,16 @@ $(function() {
 , <a class="el" href="classIBTK_1_1SCPoissonHypreLevelSolver.html#a3954dc523d8aaa3ea13cde4f71c9cc79">IBTK::SCPoissonHypreLevelSolver</a>
 , <a class="el" href="classSAMRAI_1_1solv_1_1CellPoissonFACOps.html#a3f2ffadc2065aa3fcb0b11ae50a87451">SAMRAI::solv::CellPoissonFACOps&lt; DIM &gt;</a>
 </li>
+<li>d_cf_data_idxs
+: <a class="el" href="classIBTK_1_1HierarchyGhostCellInterpolation.html#a9b04cfeae1a48b1c28a47a1b66755c75">IBTK::HierarchyGhostCellInterpolation</a>
+</li>
 <li>d_cf_discretization
 : <a class="el" href="classSAMRAI_1_1solv_1_1CellPoissonFACOps.html#a02cda4367608ada432b95bcea02bb55f">SAMRAI::solv::CellPoissonFACOps&lt; DIM &gt;</a>
+</li>
+<li>d_cf_fill
+: <a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a3c0c62f679371f57612cb6cc5f5c0814">IBAMR::StaggeredStokesFACPreconditionerStrategy</a>
+, <a class="el" href="classIBTK_1_1HierarchyGhostCellInterpolation.html#a24a8df1af8c8aac892f03281df24339f">IBTK::HierarchyGhostCellInterpolation</a>
+, <a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#a2947d8b63ef8e445ea14dbe957f0ab81">IBTK::PoissonFACPreconditionerStrategy</a>
 </li>
 <li>d_cf_strategy
 : <a class="el" href="classIBAMR_1_1CFINSForcing.html#ad349e93171bb1650f11698cacf0722b7">IBAMR::CFINSForcing</a>
@@ -1265,6 +1267,7 @@ $(function() {
 , <a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a0315263dddffcc71c0eab65fc9e2d5fe">IBAMR::StaggeredStokesFACPreconditionerStrategy</a>
 , <a class="el" href="classIBAMR_1_1STSMassFluxIntegrator.html#a5496e1d3fce465c195c77d8bab154844">IBAMR::STSMassFluxIntegrator</a>
 , <a class="el" href="classIBTK_1_1CCLaplaceOperator.html#a8f57fff6ad7cba272634796a0b5d0cc9">IBTK::CCLaplaceOperator</a>
+, <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a40f108bb26db20f83e0abec6bb6b5c25">IBTK::detail::CoarseFineGhostFill</a>
 , <a class="el" href="classIBTK_1_1EdgeDataSynchronization.html#ab65e0dd8193ab3217864c13f852a09bb">IBTK::EdgeDataSynchronization</a>
 , <a class="el" href="classIBTK_1_1FaceDataSynchronization.html#ab61fb28c753c4b6fc22cedfdcd74416f">IBTK::FaceDataSynchronization</a>
 , <a class="el" href="classIBTK_1_1FACPreconditioner.html#a223e55c82c6e5aa0d93a72b6f792b71d">IBTK::FACPreconditioner</a>
@@ -1338,6 +1341,9 @@ $(function() {
 </li>
 <li>d_component_variable
 : <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html#ab7bbd675435f35fa9f376383e730add1">SAMRAI::solv::SAMRAIVectorReal&lt; DIM, TYPE &gt;</a>
+</li>
+<li>d_components
+: <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a20a6fc15843464debb726067bba04743">IBTK::detail::CoarseFineGhostFill</a>
 </li>
 <li>d_compute_areas_and_normal
 : <a class="el" href="classSAMRAI_1_1appu_1_1EmbeddedBoundaryGeometry.html#ac65b1c1c1f52f4d0819b68882ee071ae">SAMRAI::appu::EmbeddedBoundaryGeometry&lt; DIM &gt;</a>
@@ -3788,6 +3794,7 @@ $(function() {
 , <a class="el" href="classIBTK_1_1CartSideDoubleQuadraticCFInterpolation.html#ac8da85ee46401a9decc2cb20fb733bf6">IBTK::CartSideDoubleQuadraticCFInterpolation</a>
 , <a class="el" href="classIBTK_1_1CCLaplaceOperator.html#a623670dddb7c4fdf1ee60752f83e2d3e">IBTK::CCLaplaceOperator</a>
 , <a class="el" href="classIBTK_1_1CCPoissonHypreLevelSolver.html#a599c4d1b38b0aa7349e837e5e840c421">IBTK::CCPoissonHypreLevelSolver</a>
+, <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a7111b5757f6c7f11859303a40685a524">IBTK::detail::CoarseFineGhostFill</a>
 , <a class="el" href="classIBTK_1_1EdgeDataSynchronization.html#a91c84c7f4134a87016538525f04dc251">IBTK::EdgeDataSynchronization</a>
 , <a class="el" href="classIBTK_1_1FaceDataSynchronization.html#a97072cf9b0bc65f568b71e74f37af532">IBTK::FaceDataSynchronization</a>
 , <a class="el" href="classIBTK_1_1FACPreconditioner.html#ab6ddb34dbb7c9fb0a65a3fbda952dc5f">IBTK::FACPreconditioner</a>
@@ -6853,9 +6860,6 @@ $(function() {
 : <a class="el" href="classIBAMR_1_1IBFESurfaceMethod.html#a69131e17183bfe94a7ed69e4c748bf16">IBAMR::IBFESurfaceMethod</a>
 , <a class="el" href="classIBAMR_1_1IIMethod.html#ac430e5df42068bfb420c5adba6ba208e">IBAMR::IIMethod</a>
 </li>
-<li>d_P_cf_bdry_op
-: <a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a3b55bd0dd171aecdc6ba1693bc7010ee">IBAMR::StaggeredStokesFACPreconditionerStrategy</a>
-</li>
 <li>d_p_coarsen_alg
 : <a class="el" href="classIBAMR_1_1IBHierarchyIntegrator.html#a9e88961d531313dd3cb3e08ca6d4108d">IBAMR::IBHierarchyIntegrator</a>
 </li>
@@ -7092,22 +7096,12 @@ $(function() {
 </li>
 <li>d_patch_bc_box_overlap
 : <a class="el" href="classIBTK_1_1CCPoissonBoxRelaxationFACOperator.html#a8760a2b1967ffc310ab1a25b8be68757">IBTK::CCPoissonBoxRelaxationFACOperator</a>
-, <a class="el" href="classIBTK_1_1CCPoissonLevelRelaxationFACOperator.html#ac84b00891576135f6f3a0ad25581992d">IBTK::CCPoissonLevelRelaxationFACOperator</a>
 </li>
 <li>d_patch_boundaries
 : <a class="el" href="classSAMRAI_1_1hier_1_1PatchGeometry.html#a6d307d0886d4c36ff99955f04f1c855e">SAMRAI::hier::PatchGeometry&lt; DIM &gt;</a>
 </li>
 <li>d_patch_box
 : <a class="el" href="classIBTK_1_1MarkerPatch.html#a536655a1e1bee025e64ec684ee4cf940">IBTK::MarkerPatch</a>
-</li>
-<li>d_patch_cell_bc_box_overlap
-: <a class="el" href="classIBAMR_1_1StaggeredStokesBoxRelaxationFACOperator.html#a1a9b74b4d3442197d86340a1769593fd">IBAMR::StaggeredStokesBoxRelaxationFACOperator</a>
-, <a class="el" href="classIBAMR_1_1StaggeredStokesIBLevelRelaxationFACOperator.html#aae8b2e4a555631d04a88c61ad672c238">IBAMR::StaggeredStokesIBLevelRelaxationFACOperator</a>
-, <a class="el" href="classIBAMR_1_1StaggeredStokesLevelRelaxationFACOperator.html#acd3d845e890d5f17251d7c18b7e63b76">IBAMR::StaggeredStokesLevelRelaxationFACOperator</a>
-</li>
-<li>d_patch_cf_bdry_ghost_boxes
-: <a class="el" href="classIBTK_1_1CCPoissonPointRelaxationFACOperator.html#ae53b3d59dd351c2983135af417557da3">IBTK::CCPoissonPointRelaxationFACOperator</a>
-, <a class="el" href="classIBTK_1_1SCPoissonPointRelaxationFACOperator.html#a2bfa50603a6b8ccc85404f1a577b6839">IBTK::SCPoissonPointRelaxationFACOperator</a>
 </li>
 <li>d_patch_data
 : <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html#a3d527d2259858c478ea395723555d207">SAMRAI::hier::Patch&lt; DIM &gt;</a>
@@ -7205,11 +7199,6 @@ $(function() {
 , <a class="el" href="classSAMRAI_1_1math_1_1HierarchySideDataOpsComplex.html#a4c788473c57415ca54838f2c328fcbe7">SAMRAI::math::HierarchySideDataOpsComplex&lt; DIM &gt;</a>
 , <a class="el" href="classSAMRAI_1_1math_1_1HierarchySideDataOpsInteger.html#aeb4899dc4b120651fc031ae56a971c99">SAMRAI::math::HierarchySideDataOpsInteger&lt; DIM &gt;</a>
 , <a class="el" href="classSAMRAI_1_1math_1_1HierarchySideDataOpsReal.html#a5b4f3480f63f01b14106d979fca8eaeb">SAMRAI::math::HierarchySideDataOpsReal&lt; DIM, TYPE &gt;</a>
-</li>
-<li>d_patch_side_bc_box_overlap
-: <a class="el" href="classIBAMR_1_1StaggeredStokesBoxRelaxationFACOperator.html#a187507696a5f976024992b4a0aff98a5">IBAMR::StaggeredStokesBoxRelaxationFACOperator</a>
-, <a class="el" href="classIBAMR_1_1StaggeredStokesIBLevelRelaxationFACOperator.html#a03c033225c419fd3b3194958c16ef2fb">IBAMR::StaggeredStokesIBLevelRelaxationFACOperator</a>
-, <a class="el" href="classIBAMR_1_1StaggeredStokesLevelRelaxationFACOperator.html#a5341e92c9677c9c8b46111c35af3b8e8">IBAMR::StaggeredStokesLevelRelaxationFACOperator</a>
 </li>
 <li>d_patch_stat_array_size
 : <a class="el" href="classSAMRAI_1_1tbox_1_1Statistic.html#ae26c7abd0f391a950b883ff6b6217d5e">SAMRAI::tbox::Statistic</a>
@@ -10117,9 +10106,6 @@ $(function() {
 <li>d_U_cc_var
 : <a class="el" href="classIBAMR_1_1INSVCStaggeredHierarchyIntegrator.html#a814ea86ace162598474832ea2ea96bbd">IBAMR::INSVCStaggeredHierarchyIntegrator</a>
 </li>
-<li>d_U_cf_bdry_op
-: <a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a1294824f9bce552c1be30a3c048e4173">IBAMR::StaggeredStokesFACPreconditionerStrategy</a>
-</li>
 <li>d_u_coarsen_alg
 : <a class="el" href="classIBAMR_1_1IBHierarchyIntegrator.html#ab82421d716e4a154f6742625745a94b2">IBAMR::IBHierarchyIntegrator</a>
 </li>
@@ -11473,6 +11459,9 @@ $(function() {
 </li>
 <li>damping
 : <a class="el" href="structIBAMR_1_1IBRedundantInitializer_1_1TargetSpec.html#a2afb1ac3bf9245fc6ce704de8cc25df8">IBAMR::IBRedundantInitializer::TargetSpec</a>
+</li>
+<li>data
+: <a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1StoredCoarseFineBoundaryValues.html#a9197a90b50c1d64f07fe463bd9eaa270">IBTK::detail::CoarseFineGhostFill::StoredCoarseFineBoundaryValues</a>
 </li>
 <li>data_begin()
 : <a class="el" href="classIBTK_1_1LSetData.html#a96c101b247d049f142c57090f0c4f2b6">IBTK::LSetData&lt; T &gt;</a>

@@ -447,10 +447,13 @@ Protected Attributes</h2></td></tr>
 <tr class="separator:a7b19e455e22b94642ff8a1c1c0a1402b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abecfcb8e17c7d9238c2134046a270c98"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1xfer_1_1RefineSchedule.html">SAMRAI::xfer::RefineSchedule</a>&lt; NDIM &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#abecfcb8e17c7d9238c2134046a270c98">d_synch_refine_schedules</a></td></tr>
 <tr class="separator:abecfcb8e17c7d9238c2134046a270c98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8976349fbea88f19393dd5cdc32077e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#aa8976349fbea88f19393dd5cdc32077e">xeqScheduleGhostFillImpl</a> (int dst_idx, int dst_ln, bool fill_coarse_fine)</td></tr>
+<tr class="memdesc:aa8976349fbea88f19393dd5cdc32077e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute schedule for filling ghosts on the specified level, with or without the coarse-fine interface ghost values.  <a href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#aa8976349fbea88f19393dd5cdc32077e">More...</a><br /></td></tr>
+<tr class="separator:aa8976349fbea88f19393dd5cdc32077e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaa90758192e70712aa2215938b56fa2e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1RobinPhysBdryPatchStrategy.html">RobinPhysBdryPatchStrategy</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#aaa90758192e70712aa2215938b56fa2e">d_bc_op</a></td></tr>
 <tr class="separator:aaa90758192e70712aa2215938b56fa2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afb9640e782b0447f770313f08e42f796"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1CoarseFineBoundaryRefinePatchStrategy.html">CoarseFineBoundaryRefinePatchStrategy</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#afb9640e782b0447f770313f08e42f796">d_cf_bdry_op</a></td></tr>
-<tr class="separator:afb9640e782b0447f770313f08e42f796"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2947d8b63ef8e445ea14dbe957f0ab81"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">detail::CoarseFineGhostFill</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#a2947d8b63ef8e445ea14dbe957f0ab81">d_cf_fill</a></td></tr>
+<tr class="separator:a2947d8b63ef8e445ea14dbe957f0ab81"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4010475175a449e6f39d689e80855e59"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1xfer_1_1VariableFillPattern.html">SAMRAI::xfer::VariableFillPattern</a>&lt; NDIM &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#a4010475175a449e6f39d689e80855e59">d_op_stencil_fill_pattern</a></td></tr>
 <tr class="separator:a4010475175a449e6f39d689e80855e59"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a109ec74d679f5e9eba42065377c34942"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1xfer_1_1VariableFillPattern.html">SAMRAI::xfer::VariableFillPattern</a>&lt; NDIM &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#a109ec74d679f5e9eba42065377c34942">d_synch_fill_pattern</a></td></tr>
@@ -488,6 +491,9 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a30f9669d0d2e51366e08f12a52651e41"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#a30f9669d0d2e51366e08f12a52651e41">xeqScheduleGhostFillNoCoarse</a> (int dst_idx, int dst_ln)</td></tr>
 <tr class="memdesc:a30f9669d0d2e51366e08f12a52651e41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute schedule for filling ghosts on the specified level.  <a href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#a30f9669d0d2e51366e08f12a52651e41">More...</a><br /></td></tr>
 <tr class="separator:a30f9669d0d2e51366e08f12a52651e41"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa820e5bba4541586365a38d760eed72"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#afa820e5bba4541586365a38d760eed72">xeqScheduleGhostFill</a> (int dst_idx, int dst_ln)</td></tr>
+<tr class="memdesc:afa820e5bba4541586365a38d760eed72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute schedule for filling ghosts on the specified level, and compute the coarse-fine ghost values from the tangential values that the last prolongation or zeroing on the level stored.  <a href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#afa820e5bba4541586365a38d760eed72">More...</a><br /></td></tr>
+<tr class="separator:afa820e5bba4541586365a38d760eed72"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ace2d3191f27c726a80a425d998b7a685"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#ace2d3191f27c726a80a425d998b7a685">xeqScheduleDataSynch</a> (int dst_idx, int dst_ln)</td></tr>
 <tr class="memdesc:ace2d3191f27c726a80a425d998b7a685"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute schedule for synchronizing data on the specified level.  <a href="classIBTK_1_1PoissonFACPreconditionerStrategy.html#ace2d3191f27c726a80a425d998b7a685">More...</a><br /></td></tr>
 <tr class="separator:ace2d3191f27c726a80a425d998b7a685"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1820,6 +1826,43 @@ petsc_options_prefix = "cc_poisson_fac_"     // PETSc options prefix of the patc
 
 </div>
 </div>
+<a id="afa820e5bba4541586365a38d760eed72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa820e5bba4541586365a38d760eed72">&#9670;&nbsp;</a></span>xeqScheduleGhostFill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::PoissonFACPreconditionerStrategy::xeqScheduleGhostFill </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>dst_idx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>dst_ln</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><em>dst_idx</em> refers to data with the ghost cell width of the solution vector. </p>
+
+</div>
+</div>
 <a id="ace2d3191f27c726a80a425d998b7a685"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ace2d3191f27c726a80a425d998b7a685">&#9670;&nbsp;</a></span>xeqScheduleDataSynch()</h2>
 
@@ -1881,6 +1924,48 @@ petsc_options_prefix = "cc_poisson_fac_"     // PETSc options prefix of the patc
 </table>
 </div><div class="memdoc">
 <dl class="section pre"><dt>Precondition</dt><dd>The diffusion coefficient D is constant and the damping coefficient C is zero or constant. </dd></dl>
+
+</div>
+</div>
+<a id="aa8976349fbea88f19393dd5cdc32077e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8976349fbea88f19393dd5cdc32077e">&#9670;&nbsp;</a></span>xeqScheduleGhostFillImpl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::PoissonFACPreconditionerStrategy::xeqScheduleGhostFillImpl </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>dst_idx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>dst_ln</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>fill_coarse_fine</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -3112,8 +3197,8 @@ petsc_options_prefix = "cc_poisson_fac_"     // PETSc options prefix of the patc
 
 </div>
 </div>
-<a id="afb9640e782b0447f770313f08e42f796"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afb9640e782b0447f770313f08e42f796">&#9670;&nbsp;</a></span>d_cf_bdry_op</h2>
+<a id="a2947d8b63ef8e445ea14dbe957f0ab81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2947d8b63ef8e445ea14dbe957f0ab81">&#9670;&nbsp;</a></span>d_cf_fill</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -3122,7 +3207,7 @@ petsc_options_prefix = "cc_poisson_fac_"     // PETSc options prefix of the patc
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt;<a class="el" href="classIBTK_1_1CoarseFineBoundaryRefinePatchStrategy.html">CoarseFineBoundaryRefinePatchStrategy</a>&gt; IBTK::PoissonFACPreconditionerStrategy::d_cf_bdry_op</td>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">detail::CoarseFineGhostFill</a>&gt; IBTK::PoissonFACPreconditionerStrategy::d_cf_fill</td>
         </tr>
       </table>
   </td>

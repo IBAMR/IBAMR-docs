@@ -1,0 +1,224 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>IBAMR: Member List</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js", "TeX/unicode.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+   TeX: { Macros: {
+    vect: ["{\\boldsymbol{#1}}",1],
+    mat: ["{\\boldsymbol{\\mathsf{#1}}}",1],
+    dvec: ["{\\boldsymbol{\\mathsf{#1}}}",1],
+    ftens: ["{\\mathbb{#1}}",1],
+    tran: "{\\mkern-1.5mu\\mathsf{T}}",
+    invtran: "{-\\mathsf{T}}",
+    tensA: "{\\unicode{x1D63C}}",
+    tensB: "{\\unicode{x1D63D}}",
+    tensC: "{\\unicode{x1D63E}}",
+    tensD: "{\\unicode{x1D63F}}",
+    tensE: "{\\unicode{x1D640}}",
+    tensF: "{\\unicode{x1D641}}",
+    tensG: "{\\unicode{x1D642}}",
+    tensH: "{\\unicode{x1D643}}",
+    tensI: "{\\unicode{x1D644}}",
+    tensJ: "{\\unicode{x1D645}}",
+    tensK: "{\\unicode{x1D646}}",
+    tensL: "{\\unicode{x1D647}}",
+    tensM: "{\\unicode{x1D648}}",
+    tensN: "{\\unicode{x1D649}}",
+    tensO: "{\\unicode{x1D64A}}",
+    tensP: "{\\unicode{x1D64B}}",
+    tensQ: "{\\unicode{x1D64C}}",
+    tensR: "{\\unicode{x1D64D}}",
+    tensS: "{\\unicode{x1D64E}}",
+    tensT: "{\\unicode{x1D64F}}",
+    tensU: "{\\unicode{x1D650}}",
+    tensV: "{\\unicode{x1D651}}",
+    tensW: "{\\unicode{x1D652}}",
+    tensX: "{\\unicode{x1D653}}",
+    tensY: "{\\unicode{x1D654}}",
+    tensZ: "{\\unicode{x1D655}}",
+    tensa: "{\\unicode{x1D656}}",
+    tensb: "{\\unicode{x1D657}}",
+    tensc: "{\\unicode{x1D658}}",
+    tensd: "{\\unicode{x1D659}}",
+    tense: "{\\unicode{x1D65A}}",
+    tensf: "{\\unicode{x1D65B}}",
+    tensg: "{\\unicode{x1D65C}}",
+    tensh: "{\\unicode{x1D65D}}",
+    tensi: "{\\unicode{x1D65E}}",
+    tensj: "{\\unicode{x1D65F}}",
+    tensk: "{\\unicode{x1D660}}",
+    tensl: "{\\unicode{x1D661}}",
+    tensm: "{\\unicode{x1D662}}",
+    tensn: "{\\unicode{x1D663}}",
+    tenso: "{\\unicode{x1D664}}",
+    tensp: "{\\unicode{x1D665}}",
+    tensq: "{\\unicode{x1D666}}",
+    tensr: "{\\unicode{x1D667}}",
+    tenss: "{\\unicode{x1D668}}",
+    tenst: "{\\unicode{x1D669}}",
+    tensu: "{\\unicode{x1D66A}}",
+    tensv: "{\\unicode{x1D66B}}",
+    tensw: "{\\unicode{x1D66C}}",
+    tensx: "{\\unicode{x1D66D}}",
+    tensy: "{\\unicode{x1D66E}}",
+    tensz: "{\\unicode{x1D66F}}",
+    tensGamma: "{\\unicode{x1D792}}",
+    tensDelta: "{\\unicode{x1D793}}",
+    tensTheta: "{\\unicode{x1D797}}",
+    tensLambda: "{\\unicode{x1D79A}}",
+    tensXi: "{\\unicode{x1D79D}}",
+    tensPi: "{\\unicode{x1D79F}}",
+    tensSigma: "{\\unicode{x1D7A2}}",
+    tensUpsilon: "{\\unicode{x1D7A4}}",
+    tensPhi: "{\\unicode{x1D7A5}}",
+    tensPsi: "{\\unicode{x1D7A7}}",
+    tensOmega: "{\\unicode{x1D7A8}}",
+    tensalpha: "{\\unicode{x1D7AA}}",
+    tensbeta: "{\\unicode{x1D7AB}}",
+    tensgamma: "{\\unicode{x1D7AC}}",
+    tensdelta: "{\\unicode{x1D7AD}}",
+    tensvarepsilon: "{\\unicode{x1D7AE}}",
+    tenszeta: "{\\unicode{x1D7AF}}",
+    tenseta: "{\\unicode{x1D7B0}}",
+    tenstheta: "{\\unicode{x1D7B1}}",
+    tensiota: "{\\unicode{x1D7B2}}",
+    tenskappa: "{\\unicode{x1D7B3}}",
+    tenslambda: "{\\unicode{x1D7B4}}",
+    tensmu: "{\\unicode{x1D7B5}}",
+    tensnu: "{\\unicode{x1D7B6}}",
+    tensxi: "{\\unicode{x1D7B7}}",
+    tenspi: "{\\unicode{x1D7B9}}",
+    tensrho: "{\\unicode{x1D7BA}}",
+    tenssigma: "{\\unicode{x1D7BC}}",
+    tenstau: "{\\unicode{x1D7BD}}",
+    tensupsilon: "{\\unicode{x1D7BE}}",
+    tensvarphi: "{\\unicode{x1D7BF}}",
+    tenschi: "{\\unicode{x1D7C0}}",
+    tenspsi: "{\\unicode{x1D7C1}}",
+    tensomega: "{\\unicode{x1D7C2}}",
+    tensepsilon: "{\\unicode{x1D7C4}}",
+    tensvartheta: "{\\unicode{x1D7C5}}",
+    tensvarkappa: "{\\unicode{x1D7C6}}",
+    tensphi: "{\\unicode{x1D7C7}}",
+    tensvarrho: "{\\unicode{x1D7C8}}",
+    tensvarpi: "{\\unicode{x1D7C9}}",
+  } }
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">IBAMR
+   &#160;<span id="projectnumber">IBAMR version 0.20.</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'Search','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','Search');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceIBTK.html">IBTK</a></li><li class="navelem"><a class="el" href="namespaceIBTK_1_1detail.html">detail</a></li><li class="navelem"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">CoarseFineGhostFill</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle">
+<div class="title">IBTK::detail::CoarseFineGhostFill Member List</div>  </div>
+</div><!--header-->
+<div class="contents">
+
+<p>This is the complete list of members for <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a>, including all inherited members.</p>
+<table class="directory">
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#aec50de0ebbaf22abd95de73d15b26585">bind</a>(Component &amp;comp, int data_idx)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#aaf5fc3ddc747232bf961d6b55b95a588">buildStoredCoarseFineBoundaryValues</a>(Component &amp;comp, int ln)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ae09e3a69818e65e6d995f80ebb06fc4a">CoarseFineGhostFill</a>(SAMRAI::tbox::Pointer&lt; SAMRAI::hier::PatchHierarchy&lt; NDIM &gt;&gt; hierarchy, int coarsest_ln, int finest_ln, const std::vector&lt; int &gt; &amp;data_idxs)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a93e9306533ba7b386bec8327d86ab3e0">CoarseFineGhostFill</a>(const CoarseFineGhostFill &amp;from)=delete</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a44d64e894fffe36dddaafa1151951260">computeLocalValues</a>(const std::vector&lt; int &gt; &amp;data_idxs, int ln)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a844ad85ac37b587a846185a45c65fd83">computeValues</a>(const std::vector&lt; int &gt; &amp;data_idxs, int ln)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a1ab4a00b94d33d3adbd57974f3f6fc3a">computeValues</a>(Component &amp;comp, int data_idx, int ln)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a40f108bb26db20f83e0abec6bb6b5c25">d_coarsest_ln</a></td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a20a6fc15843464debb726067bba04743">d_components</a></td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a7111b5757f6c7f11859303a40685a524">d_hierarchy</a></td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ab058b2346b54c31a50f57616141940ea">fill</a>(const std::vector&lt; int &gt; &amp;data_idxs, int ln, SAMRAI::xfer::RefineSchedule&lt; NDIM &gt; &amp;schedule, double time)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a2748857b103195a03c39dc1e9ffe9058">getRefineOpStencilWidth</a>() const override</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a8de6bbe9068e3fc271d33e77b928008e">operator=</a>(const CoarseFineGhostFill &amp;that)=delete</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a38f9b59e968cc7135e2a94f155b6b8c1">postprocessRefine</a>(SAMRAI::hier::Patch&lt; NDIM &gt; &amp;fine, const SAMRAI::hier::Patch&lt; NDIM &gt; &amp;coarse, const SAMRAI::hier::Box&lt; NDIM &gt; &amp;fine_box, const SAMRAI::hier::IntVector&lt; NDIM &gt; &amp;ratio) override</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#aa8630858c8464794242a469bbcd48672">RefinePatchStrategy&lt; NDIM &gt;::postprocessRefine</a>(hier::Patch&lt; DIM &gt; &amp;fine, const hier::Patch&lt; DIM &gt; &amp;coarse, const hier::Box&lt; DIM &gt; &amp;fine_box, const hier::IntVector&lt; DIM &gt; &amp;ratio)=0</td><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy&lt; NDIM &gt;</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#aa0f7581b8c4a5daf9997bbe6f579209d">postprocessRefineBoxes</a>(hier::Patch&lt; DIM &gt; &amp;fine, const hier::Patch&lt; DIM &gt; &amp;coarse, const hier::BoxList&lt; DIM &gt; &amp;fine_boxes, const hier::IntVector&lt; DIM &gt; &amp;ratio)</td><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy&lt; NDIM &gt;</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a1031fef50f9f712cb2a4b5806b78c0af">preprocessRefine</a>(SAMRAI::hier::Patch&lt; NDIM &gt; &amp;fine, const SAMRAI::hier::Patch&lt; NDIM &gt; &amp;coarse, const SAMRAI::hier::Box&lt; NDIM &gt; &amp;fine_box, const SAMRAI::hier::IntVector&lt; NDIM &gt; &amp;ratio) override</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#a4e647ae59b0d7b45ac8e3e3072f69912">RefinePatchStrategy&lt; NDIM &gt;::preprocessRefine</a>(hier::Patch&lt; DIM &gt; &amp;fine, const hier::Patch&lt; DIM &gt; &amp;coarse, const hier::Box&lt; DIM &gt; &amp;fine_box, const hier::IntVector&lt; DIM &gt; &amp;ratio)=0</td><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy&lt; NDIM &gt;</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#a133e4c3a0b27a9cf9e97ab4b5ec33111">preprocessRefineBoxes</a>(hier::Patch&lt; DIM &gt; &amp;fine, const hier::Patch&lt; DIM &gt; &amp;coarse, const hier::BoxList&lt; DIM &gt; &amp;fine_boxes, const hier::IntVector&lt; DIM &gt; &amp;ratio)</td><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy&lt; NDIM &gt;</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a1ef08b6d170d0b5ead57c967966c6bcc">prolong</a>(const std::vector&lt; int &gt; &amp;data_idxs, int ln, SAMRAI::xfer::RefineSchedule&lt; NDIM &gt; &amp;schedule, double time)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a7ca8105722311c402ba55065ed566314">refill</a>(const std::vector&lt; int &gt; &amp;data_idxs, int ln, SAMRAI::xfer::RefineSchedule&lt; NDIM &gt; &amp;schedule, double time)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#af3b7f4718a22185ef64c989218461dad">RefinePatchStrategy</a>()</td><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy&lt; NDIM &gt;</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a71178cf8656327a588f78f72168c4e21">restore</a>(Component &amp;comp, int data_idx, int ln)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a85826c6d9fb2b920f07bcb14da7b341c">setPhysicalBoundaryConditions</a>(SAMRAI::hier::Patch&lt; NDIM &gt; &amp;patch, double fill_time, const SAMRAI::hier::IntVector&lt; NDIM &gt; &amp;ghost_width_to_fill) override</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#aece784dfaef6ec58bfbf678e68d2d2d3">RefinePatchStrategy&lt; NDIM &gt;::setPhysicalBoundaryConditions</a>(hier::Patch&lt; DIM &gt; &amp;patch, const double fill_time, const hier::IntVector&lt; DIM &gt; &amp;ghost_width_to_fill)=0</td><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy&lt; NDIM &gt;</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a795b198577c03fd5b11a90c985af7ce0">store</a>(Component &amp;comp, int data_idx, int ln)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a3878116fe54421ab1d751aa45bac2e7b">zero</a>(const std::vector&lt; int &gt; &amp;data_idxs, int ln)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a3977cf16aea4b0340706c92740fc25e0">zero</a>(Component &amp;comp, int data_idx, int ln)</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#aee3c0a68c8b82142752a2815da25cad7">~CoarseFineGhostFill</a>()</td><td class="entry"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classSAMRAI_1_1tbox_1_1DescribedClass.html#ac5fcee001b8469317584ab8462562e00">~DescribedClass</a>()</td><td class="entry"><a class="el" href="classSAMRAI_1_1tbox_1_1DescribedClass.html">SAMRAI::tbox::DescribedClass</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#a7e08185f51f59e5d87c215b9d5b5b5cf">~RefinePatchStrategy</a>()</td><td class="entry"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy&lt; NDIM &gt;</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+</table></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>

@@ -278,8 +278,10 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ad742037e4c2a6f7b2351b00eae77141b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa814c707a79df479d9277d201c1cc585"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1xfer_1_1RefineSchedule.html">SAMRAI::xfer::RefineSchedule</a>&lt; NDIM &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1HierarchyGhostCellInterpolation.html#aa814c707a79df479d9277d201c1cc585">d_refine_scheds</a></td></tr>
 <tr class="separator:aa814c707a79df479d9277d201c1cc585"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1c6bbf803334d499c51d99af419395e3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1CoarseFineBoundaryRefinePatchStrategy.html">CoarseFineBoundaryRefinePatchStrategy</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1HierarchyGhostCellInterpolation.html#a1c6bbf803334d499c51d99af419395e3">d_cf_bdry_ops</a></td></tr>
-<tr class="separator:a1c6bbf803334d499c51d99af419395e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24a8df1af8c8aac892f03281df24339f"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">detail::CoarseFineGhostFill</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1HierarchyGhostCellInterpolation.html#a24a8df1af8c8aac892f03281df24339f">d_cf_fill</a></td></tr>
+<tr class="separator:a24a8df1af8c8aac892f03281df24339f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b04cfeae1a48b1c28a47a1b66755c75"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1HierarchyGhostCellInterpolation.html#a9b04cfeae1a48b1c28a47a1b66755c75">d_cf_data_idxs</a></td></tr>
+<tr class="separator:a9b04cfeae1a48b1c28a47a1b66755c75"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af71bbf33f9896ff759ce6a2f31bb4bdc"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1CartExtrapPhysBdryOp.html">CartExtrapPhysBdryOp</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1HierarchyGhostCellInterpolation.html#af71bbf33f9896ff759ce6a2f31bb4bdc">d_extrap_bc_ops</a></td></tr>
 <tr class="separator:af71bbf33f9896ff759ce6a2f31bb4bdc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aab6c8f9b44a8ab26e28175f9fbb5a7d0"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1CartCellRobinPhysBdryOp.html">CartCellRobinPhysBdryOp</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1HierarchyGhostCellInterpolation.html#aab6c8f9b44a8ab26e28175f9fbb5a7d0">d_cc_robin_bc_ops</a></td></tr>
@@ -874,8 +876,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a1c6bbf803334d499c51d99af419395e3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1c6bbf803334d499c51d99af419395e3">&#9670;&nbsp;</a></span>d_cf_bdry_ops</h2>
+<a id="a24a8df1af8c8aac892f03281df24339f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24a8df1af8c8aac892f03281df24339f">&#9670;&nbsp;</a></span>d_cf_fill</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -884,7 +886,29 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::vector&lt;<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt;<a class="el" href="classIBTK_1_1CoarseFineBoundaryRefinePatchStrategy.html">CoarseFineBoundaryRefinePatchStrategy</a>&gt; &gt; IBTK::HierarchyGhostCellInterpolation::d_cf_bdry_ops</td>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">detail::CoarseFineGhostFill</a>&gt; IBTK::HierarchyGhostCellInterpolation::d_cf_fill</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9b04cfeae1a48b1c28a47a1b66755c75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b04cfeae1a48b1c28a47a1b66755c75">&#9670;&nbsp;</a></span>d_cf_data_idxs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; IBTK::HierarchyGhostCellInterpolation::d_cf_data_idxs</td>
         </tr>
       </table>
   </td>

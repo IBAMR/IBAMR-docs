@@ -389,10 +389,6 @@ Protected Attributes</h2></td></tr>
 <tr class="separator:aa42e486426366ba3de8d5934bf099722"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7161d5b8cf3074556521fff7a8e0189a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1tbox_1_1Database.html">SAMRAI::tbox::Database</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesLevelRelaxationFACOperator.html#a7161d5b8cf3074556521fff7a8e0189a">d_level_solver_db</a></td></tr>
 <tr class="separator:a7161d5b8cf3074556521fff7a8e0189a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5341e92c9677c9c8b46111c35af3b8e8"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; std::array&lt; <a class="el" href="classSAMRAI_1_1hier_1_1BoxList.html">SAMRAI::hier::BoxList</a>&lt; NDIM &gt;, NDIM &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesLevelRelaxationFACOperator.html#a5341e92c9677c9c8b46111c35af3b8e8">d_patch_side_bc_box_overlap</a></td></tr>
-<tr class="separator:a5341e92c9677c9c8b46111c35af3b8e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acd3d845e890d5f17251d7c18b7e63b76"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; <a class="el" href="classSAMRAI_1_1hier_1_1BoxList.html">SAMRAI::hier::BoxList</a>&lt; NDIM &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesLevelRelaxationFACOperator.html#acd3d845e890d5f17251d7c18b7e63b76">d_patch_cell_bc_box_overlap</a></td></tr>
-<tr class="separator:acd3d845e890d5f17251d7c18b7e63b76"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1e12f59b2549f4b5bb89796ad4eabf3b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesLevelRelaxationFACOperator.html#a1e12f59b2549f4b5bb89796ad4eabf3b">smoothError</a> (<a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;error, <a class="el" href="classSAMRAI_1_1solv_1_1SAMRAIVectorReal.html">SAMRAI::solv::SAMRAIVectorReal</a>&lt; NDIM, double &gt; &amp;residual, int level_num, int num_sweeps, bool performing_pre_sweeps, bool performing_post_sweeps) override</td></tr>
 <tr class="memdesc:a1e12f59b2549f4b5bb89796ad4eabf3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform a given number of relaxations on the error.  <a href="classIBAMR_1_1StaggeredStokesLevelRelaxationFACOperator.html#a1e12f59b2549f4b5bb89796ad4eabf3b">More...</a><br /></td></tr>
 <tr class="separator:a1e12f59b2549f4b5bb89796ad4eabf3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -455,14 +451,15 @@ Protected Attributes</h2></td></tr>
 <tr class="separator:afe00d3641e877a1c732f032471a80bcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6a5d6afeb3285e5eadff4d746ad8ed65"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1xfer_1_1RefineSchedule.html">SAMRAI::xfer::RefineSchedule</a>&lt; NDIM &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a6a5d6afeb3285e5eadff4d746ad8ed65">d_synch_refine_schedules</a></td></tr>
 <tr class="separator:a6a5d6afeb3285e5eadff4d746ad8ed65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a015e3b1dab325efc7f2bb51377dbf8b7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a015e3b1dab325efc7f2bb51377dbf8b7">xeqScheduleGhostFillImpl</a> (const std::pair&lt; int, int &gt; &amp;dst_idxs, int dst_ln, bool fill_coarse_fine)</td></tr>
+<tr class="memdesc:a015e3b1dab325efc7f2bb51377dbf8b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute schedule for filling ghosts on the specified level, with or without the coarse-fine interface ghost values.  <a href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a015e3b1dab325efc7f2bb51377dbf8b7">More...</a><br /></td></tr>
+<tr class="separator:a015e3b1dab325efc7f2bb51377dbf8b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7cf656e6097db5679dd17e9de1170756"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1CartSideRobinPhysBdryOp.html">IBTK::CartSideRobinPhysBdryOp</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a7cf656e6097db5679dd17e9de1170756">d_U_bc_op</a></td></tr>
 <tr class="separator:a7cf656e6097db5679dd17e9de1170756"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6a7a51d4ae0afcf80d9b438523bf1679"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1CartCellRobinPhysBdryOp.html">IBTK::CartCellRobinPhysBdryOp</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a6a7a51d4ae0afcf80d9b438523bf1679">d_P_bc_op</a></td></tr>
 <tr class="separator:a6a7a51d4ae0afcf80d9b438523bf1679"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1294824f9bce552c1be30a3c048e4173"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1CoarseFineBoundaryRefinePatchStrategy.html">IBTK::CoarseFineBoundaryRefinePatchStrategy</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a1294824f9bce552c1be30a3c048e4173">d_U_cf_bdry_op</a></td></tr>
-<tr class="separator:a1294824f9bce552c1be30a3c048e4173"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3b55bd0dd171aecdc6ba1693bc7010ee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1CoarseFineBoundaryRefinePatchStrategy.html">IBTK::CoarseFineBoundaryRefinePatchStrategy</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a3b55bd0dd171aecdc6ba1693bc7010ee">d_P_cf_bdry_op</a></td></tr>
-<tr class="separator:a3b55bd0dd171aecdc6ba1693bc7010ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c0c62f679371f57612cb6cc5f5c0814"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a3c0c62f679371f57612cb6cc5f5c0814">d_cf_fill</a></td></tr>
+<tr class="separator:a3c0c62f679371f57612cb6cc5f5c0814"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac5e4b5fcc5e6b6ef1dd6d3b0b271e0f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1xfer_1_1VariableFillPattern.html">SAMRAI::xfer::VariableFillPattern</a>&lt; NDIM &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#ac5e4b5fcc5e6b6ef1dd6d3b0b271e0f3">d_U_op_stencil_fill_pattern</a></td></tr>
 <tr class="separator:ac5e4b5fcc5e6b6ef1dd6d3b0b271e0f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0b37bdd05adc1da018b9965bfb4b9bed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1xfer_1_1VariableFillPattern.html">SAMRAI::xfer::VariableFillPattern</a>&lt; NDIM &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a0b37bdd05adc1da018b9965bfb4b9bed">d_P_op_stencil_fill_pattern</a></td></tr>
@@ -502,6 +499,9 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:a9caef0cd2220d77127c1c27001bebd35"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a9caef0cd2220d77127c1c27001bebd35">xeqScheduleGhostFillNoCoarse</a> (const std::pair&lt; int, int &gt; &amp;dst_idxs, int dst_ln)</td></tr>
 <tr class="memdesc:a9caef0cd2220d77127c1c27001bebd35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute schedule for filling ghosts on the specified level.  <a href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a9caef0cd2220d77127c1c27001bebd35">More...</a><br /></td></tr>
 <tr class="separator:a9caef0cd2220d77127c1c27001bebd35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a7a33ea0e78006cd5910d539ec0c7ac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a3a7a33ea0e78006cd5910d539ec0c7ac">xeqScheduleGhostFill</a> (const std::pair&lt; int, int &gt; &amp;dst_idxs, int dst_ln)</td></tr>
+<tr class="memdesc:a3a7a33ea0e78006cd5910d539ec0c7ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute schedule for filling ghosts on the specified level, and compute the coarse-fine ghost values from the tangential values that the last prolongation or zeroing on the level stored.  <a href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a3a7a33ea0e78006cd5910d539ec0c7ac">More...</a><br /></td></tr>
+<tr class="separator:a3a7a33ea0e78006cd5910d539ec0c7ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a07eeb5ecd09ed2714a4174e4b0b1e974"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a07eeb5ecd09ed2714a4174e4b0b1e974">xeqScheduleDataSynch</a> (int dst_idx, int dst_ln)</td></tr>
 <tr class="memdesc:a07eeb5ecd09ed2714a4174e4b0b1e974"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute schedule for synchronizing data on the specified level.  <a href="classIBAMR_1_1StaggeredStokesFACPreconditionerStrategy.html#a07eeb5ecd09ed2714a4174e4b0b1e974">More...</a><br /></td></tr>
 <tr class="separator:a07eeb5ecd09ed2714a4174e4b0b1e974"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1709,6 +1709,43 @@ level_solver_db { }                          // SAMRAI::tbox::Database for the l
 
 </div>
 </div>
+<a id="a3a7a33ea0e78006cd5910d539ec0c7ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a7a33ea0e78006cd5910d539ec0c7ac">&#9670;&nbsp;</a></span>xeqScheduleGhostFill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBAMR::StaggeredStokesFACPreconditionerStrategy::xeqScheduleGhostFill </td>
+          <td>(</td>
+          <td class="paramtype">const std::pair&lt; int, int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>dst_idxs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>dst_ln</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><em>dst_idxs</em> refer to the scratch data or to data with the ghost cell widths of the solution vector. </p>
+
+</div>
+</div>
 <a id="a07eeb5ecd09ed2714a4174e4b0b1e974"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a07eeb5ecd09ed2714a4174e4b0b1e974">&#9670;&nbsp;</a></span>xeqScheduleDataSynch()</h2>
 
@@ -1743,6 +1780,48 @@ level_solver_db { }                          // SAMRAI::tbox::Database for the l
 </table>
 </div><div class="memdoc">
 <p><em>dst_idx</em> refers to data with the ghost cell width of the solution vector. </p>
+
+</div>
+</div>
+<a id="a015e3b1dab325efc7f2bb51377dbf8b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a015e3b1dab325efc7f2bb51377dbf8b7">&#9670;&nbsp;</a></span>xeqScheduleGhostFillImpl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBAMR::StaggeredStokesFACPreconditionerStrategy::xeqScheduleGhostFillImpl </td>
+          <td>(</td>
+          <td class="paramtype">const std::pair&lt; int, int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>dst_idxs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>dst_ln</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>fill_coarse_fine</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -2215,50 +2294,6 @@ level_solver_db { }                          // SAMRAI::tbox::Database for the l
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt;<a class="el" href="classSAMRAI_1_1tbox_1_1Database.html">SAMRAI::tbox::Database</a>&gt; IBAMR::StaggeredStokesLevelRelaxationFACOperator::d_level_solver_db</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a5341e92c9677c9c8b46111c35af3b8e8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5341e92c9677c9c8b46111c35af3b8e8">&#9670;&nbsp;</a></span>d_patch_side_bc_box_overlap</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt;std::vector&lt;std::array&lt;<a class="el" href="classSAMRAI_1_1hier_1_1BoxList.html">SAMRAI::hier::BoxList</a>&lt;NDIM&gt;, NDIM&gt; &gt; &gt; IBAMR::StaggeredStokesLevelRelaxationFACOperator::d_patch_side_bc_box_overlap</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="acd3d845e890d5f17251d7c18b7e63b76"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acd3d845e890d5f17251d7c18b7e63b76">&#9670;&nbsp;</a></span>d_patch_cell_bc_box_overlap</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::vector&lt;std::vector&lt;<a class="el" href="classSAMRAI_1_1hier_1_1BoxList.html">SAMRAI::hier::BoxList</a>&lt;NDIM&gt; &gt; &gt; IBAMR::StaggeredStokesLevelRelaxationFACOperator::d_patch_cell_bc_box_overlap</td>
         </tr>
       </table>
   </td>
@@ -3106,8 +3141,8 @@ level_solver_db { }                          // SAMRAI::tbox::Database for the l
 
 </div>
 </div>
-<a id="a1294824f9bce552c1be30a3c048e4173"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1294824f9bce552c1be30a3c048e4173">&#9670;&nbsp;</a></span>d_U_cf_bdry_op</h2>
+<a id="a3c0c62f679371f57612cb6cc5f5c0814"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c0c62f679371f57612cb6cc5f5c0814">&#9670;&nbsp;</a></span>d_cf_fill</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -3116,29 +3151,7 @@ level_solver_db { }                          // SAMRAI::tbox::Database for the l
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt;<a class="el" href="classIBTK_1_1CoarseFineBoundaryRefinePatchStrategy.html">IBTK::CoarseFineBoundaryRefinePatchStrategy</a>&gt; IBAMR::StaggeredStokesFACPreconditionerStrategy::d_U_cf_bdry_op</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">protected</span><span class="mlabel">inherited</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a3b55bd0dd171aecdc6ba1693bc7010ee"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3b55bd0dd171aecdc6ba1693bc7010ee">&#9670;&nbsp;</a></span>d_P_cf_bdry_op</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt;<a class="el" href="classIBTK_1_1CoarseFineBoundaryRefinePatchStrategy.html">IBTK::CoarseFineBoundaryRefinePatchStrategy</a>&gt; IBAMR::StaggeredStokesFACPreconditionerStrategy::d_P_cf_bdry_op</td>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">IBTK::detail::CoarseFineGhostFill</a>&gt; IBAMR::StaggeredStokesFACPreconditionerStrategy::d_cf_fill</td>
         </tr>
       </table>
   </td>

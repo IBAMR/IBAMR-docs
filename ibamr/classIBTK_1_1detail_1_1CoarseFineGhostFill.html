@@ -1,0 +1,1403 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>IBAMR: IBTK::detail::CoarseFineGhostFill Class Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js", "TeX/unicode.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+   TeX: { Macros: {
+    vect: ["{\\boldsymbol{#1}}",1],
+    mat: ["{\\boldsymbol{\\mathsf{#1}}}",1],
+    dvec: ["{\\boldsymbol{\\mathsf{#1}}}",1],
+    ftens: ["{\\mathbb{#1}}",1],
+    tran: "{\\mkern-1.5mu\\mathsf{T}}",
+    invtran: "{-\\mathsf{T}}",
+    tensA: "{\\unicode{x1D63C}}",
+    tensB: "{\\unicode{x1D63D}}",
+    tensC: "{\\unicode{x1D63E}}",
+    tensD: "{\\unicode{x1D63F}}",
+    tensE: "{\\unicode{x1D640}}",
+    tensF: "{\\unicode{x1D641}}",
+    tensG: "{\\unicode{x1D642}}",
+    tensH: "{\\unicode{x1D643}}",
+    tensI: "{\\unicode{x1D644}}",
+    tensJ: "{\\unicode{x1D645}}",
+    tensK: "{\\unicode{x1D646}}",
+    tensL: "{\\unicode{x1D647}}",
+    tensM: "{\\unicode{x1D648}}",
+    tensN: "{\\unicode{x1D649}}",
+    tensO: "{\\unicode{x1D64A}}",
+    tensP: "{\\unicode{x1D64B}}",
+    tensQ: "{\\unicode{x1D64C}}",
+    tensR: "{\\unicode{x1D64D}}",
+    tensS: "{\\unicode{x1D64E}}",
+    tensT: "{\\unicode{x1D64F}}",
+    tensU: "{\\unicode{x1D650}}",
+    tensV: "{\\unicode{x1D651}}",
+    tensW: "{\\unicode{x1D652}}",
+    tensX: "{\\unicode{x1D653}}",
+    tensY: "{\\unicode{x1D654}}",
+    tensZ: "{\\unicode{x1D655}}",
+    tensa: "{\\unicode{x1D656}}",
+    tensb: "{\\unicode{x1D657}}",
+    tensc: "{\\unicode{x1D658}}",
+    tensd: "{\\unicode{x1D659}}",
+    tense: "{\\unicode{x1D65A}}",
+    tensf: "{\\unicode{x1D65B}}",
+    tensg: "{\\unicode{x1D65C}}",
+    tensh: "{\\unicode{x1D65D}}",
+    tensi: "{\\unicode{x1D65E}}",
+    tensj: "{\\unicode{x1D65F}}",
+    tensk: "{\\unicode{x1D660}}",
+    tensl: "{\\unicode{x1D661}}",
+    tensm: "{\\unicode{x1D662}}",
+    tensn: "{\\unicode{x1D663}}",
+    tenso: "{\\unicode{x1D664}}",
+    tensp: "{\\unicode{x1D665}}",
+    tensq: "{\\unicode{x1D666}}",
+    tensr: "{\\unicode{x1D667}}",
+    tenss: "{\\unicode{x1D668}}",
+    tenst: "{\\unicode{x1D669}}",
+    tensu: "{\\unicode{x1D66A}}",
+    tensv: "{\\unicode{x1D66B}}",
+    tensw: "{\\unicode{x1D66C}}",
+    tensx: "{\\unicode{x1D66D}}",
+    tensy: "{\\unicode{x1D66E}}",
+    tensz: "{\\unicode{x1D66F}}",
+    tensGamma: "{\\unicode{x1D792}}",
+    tensDelta: "{\\unicode{x1D793}}",
+    tensTheta: "{\\unicode{x1D797}}",
+    tensLambda: "{\\unicode{x1D79A}}",
+    tensXi: "{\\unicode{x1D79D}}",
+    tensPi: "{\\unicode{x1D79F}}",
+    tensSigma: "{\\unicode{x1D7A2}}",
+    tensUpsilon: "{\\unicode{x1D7A4}}",
+    tensPhi: "{\\unicode{x1D7A5}}",
+    tensPsi: "{\\unicode{x1D7A7}}",
+    tensOmega: "{\\unicode{x1D7A8}}",
+    tensalpha: "{\\unicode{x1D7AA}}",
+    tensbeta: "{\\unicode{x1D7AB}}",
+    tensgamma: "{\\unicode{x1D7AC}}",
+    tensdelta: "{\\unicode{x1D7AD}}",
+    tensvarepsilon: "{\\unicode{x1D7AE}}",
+    tenszeta: "{\\unicode{x1D7AF}}",
+    tenseta: "{\\unicode{x1D7B0}}",
+    tenstheta: "{\\unicode{x1D7B1}}",
+    tensiota: "{\\unicode{x1D7B2}}",
+    tenskappa: "{\\unicode{x1D7B3}}",
+    tenslambda: "{\\unicode{x1D7B4}}",
+    tensmu: "{\\unicode{x1D7B5}}",
+    tensnu: "{\\unicode{x1D7B6}}",
+    tensxi: "{\\unicode{x1D7B7}}",
+    tenspi: "{\\unicode{x1D7B9}}",
+    tensrho: "{\\unicode{x1D7BA}}",
+    tenssigma: "{\\unicode{x1D7BC}}",
+    tenstau: "{\\unicode{x1D7BD}}",
+    tensupsilon: "{\\unicode{x1D7BE}}",
+    tensvarphi: "{\\unicode{x1D7BF}}",
+    tenschi: "{\\unicode{x1D7C0}}",
+    tenspsi: "{\\unicode{x1D7C1}}",
+    tensomega: "{\\unicode{x1D7C2}}",
+    tensepsilon: "{\\unicode{x1D7C4}}",
+    tensvartheta: "{\\unicode{x1D7C5}}",
+    tensvarkappa: "{\\unicode{x1D7C6}}",
+    tensphi: "{\\unicode{x1D7C7}}",
+    tensvarrho: "{\\unicode{x1D7C8}}",
+    tensvarpi: "{\\unicode{x1D7C9}}",
+  } }
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">IBAMR
+   &#160;<span id="projectnumber">IBAMR version 0.20.</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'Search','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','Search');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceIBTK.html">IBTK</a></li><li class="navelem"><a class="el" href="namespaceIBTK_1_1detail.html">detail</a></li><li class="navelem"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">CoarseFineGhostFill</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classIBTK_1_1detail_1_1CoarseFineGhostFill-members.html">List of all members</a>  </div>
+  <div class="headertitle">
+<div class="title">IBTK::detail::CoarseFineGhostFill Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div>  </div>
+</div><!--header-->
+<div class="contents">
+
+<p>Class <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html" title="Class CoarseFineGhostFill fills the ghost cells (cell data) or ghost faces (side data) of a patch lev...">CoarseFineGhostFill</a> fills the ghost cells (cell data) or ghost faces (side data) of a patch level at coarse-fine interfaces by quadratic interpolation.  
+ <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#details">More...</a></p>
+
+<p><code>#include &lt;ibtk/private/CoarseFineGhostFill.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for IBTK::detail::CoarseFineGhostFill:</div>
+<div class="dyncontent">
+<div class="center"><img src="classIBTK_1_1detail_1_1CoarseFineGhostFill__inherit__graph.png" border="0" usemap="#aIBTK_1_1detail_1_1CoarseFineGhostFill_inherit__map" alt="Inheritance graph"/></div>
+<map name="aIBTK_1_1detail_1_1CoarseFineGhostFill_inherit__map" id="aIBTK_1_1detail_1_1CoarseFineGhostFill_inherit__map">
+<area shape="rect" title="Class CoarseFineGhostFill fills the ghost cells (cell data) or ghost faces (side data) of a patch lev..." alt="" coords="31,276,209,317"/>
+<area shape="rect" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html" title=" " alt="" coords="24,185,216,227"/>
+<area shape="rect" href="classSAMRAI_1_1tbox_1_1DescribedClass.html" title="Base class for all objects that use run&#45;time type identification (RTTI)." alt="" coords="5,5,224,32"/>
+<area shape="rect" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html" title="Class RefinePatchStrategy&lt;DIM&gt; is an abstract base class that defines a Strategy pattern interface fo..." alt="" coords="136,81,328,123"/>
+</map>
+<center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One component: the interpolation object for its data layout, the patch data index to which the object is bound, and the stored values on the boundary fill boxes of the coarse-fine boundary of each local patch of each level, indexed by level number and local patch counter.  <a href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1StoredCoarseFineBoundaryValues.html">StoredCoarseFineBoundaryValues</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tangential values of side data, for one axis, on one boundary fill box of the coarse-fine boundary of a patch.  <a href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1StoredCoarseFineBoundaryValues.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ae09e3a69818e65e6d995f80ebb06fc4a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ae09e3a69818e65e6d995f80ebb06fc4a">CoarseFineGhostFill</a> (<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchHierarchy.html">SAMRAI::hier::PatchHierarchy</a>&lt; NDIM &gt;&gt; hierarchy, int coarsest_ln, int finest_ln, const std::vector&lt; int &gt; &amp;data_idxs)</td></tr>
+<tr class="memdesc:ae09e3a69818e65e6d995f80ebb06fc4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ae09e3a69818e65e6d995f80ebb06fc4a">More...</a><br /></td></tr>
+<tr class="separator:ae09e3a69818e65e6d995f80ebb06fc4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee3c0a68c8b82142752a2815da25cad7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#aee3c0a68c8b82142752a2815da25cad7">~CoarseFineGhostFill</a> ()</td></tr>
+<tr class="memdesc:aee3c0a68c8b82142752a2815da25cad7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#aee3c0a68c8b82142752a2815da25cad7">More...</a><br /></td></tr>
+<tr class="separator:aee3c0a68c8b82142752a2815da25cad7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab058b2346b54c31a50f57616141940ea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ab058b2346b54c31a50f57616141940ea">fill</a> (const std::vector&lt; int &gt; &amp;data_idxs, int ln, <a class="el" href="classSAMRAI_1_1xfer_1_1RefineSchedule.html">SAMRAI::xfer::RefineSchedule</a>&lt; NDIM &gt; &amp;schedule, double time)</td></tr>
+<tr class="memdesc:ab058b2346b54c31a50f57616141940ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill the ghost values of data_idxs on level ln from the next coarser level.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ab058b2346b54c31a50f57616141940ea">More...</a><br /></td></tr>
+<tr class="separator:ab058b2346b54c31a50f57616141940ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ef08b6d170d0b5ead57c967966c6bcc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a1ef08b6d170d0b5ead57c967966c6bcc">prolong</a> (const std::vector&lt; int &gt; &amp;data_idxs, int ln, <a class="el" href="classSAMRAI_1_1xfer_1_1RefineSchedule.html">SAMRAI::xfer::RefineSchedule</a>&lt; NDIM &gt; &amp;schedule, double time)</td></tr>
+<tr class="memdesc:a1ef08b6d170d0b5ead57c967966c6bcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute a schedule that prolongs coarser level data into the patch data of data_idxs, and store the tangential values.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a1ef08b6d170d0b5ead57c967966c6bcc">More...</a><br /></td></tr>
+<tr class="separator:a1ef08b6d170d0b5ead57c967966c6bcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ca8105722311c402ba55065ed566314"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a7ca8105722311c402ba55065ed566314">refill</a> (const std::vector&lt; int &gt; &amp;data_idxs, int ln, <a class="el" href="classSAMRAI_1_1xfer_1_1RefineSchedule.html">SAMRAI::xfer::RefineSchedule</a>&lt; NDIM &gt; &amp;schedule, double time)</td></tr>
+<tr class="memdesc:a7ca8105722311c402ba55065ed566314"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill the ghost values of data_idxs on level ln with a schedule that does not interpolate from the next coarser level.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a7ca8105722311c402ba55065ed566314">More...</a><br /></td></tr>
+<tr class="separator:a7ca8105722311c402ba55065ed566314"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3878116fe54421ab1d751aa45bac2e7b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a3878116fe54421ab1d751aa45bac2e7b">zero</a> (const std::vector&lt; int &gt; &amp;data_idxs, int ln)</td></tr>
+<tr class="memdesc:a3878116fe54421ab1d751aa45bac2e7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the stored tangential values on level ln to zero, with the depths of data_idxs.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a3878116fe54421ab1d751aa45bac2e7b">More...</a><br /></td></tr>
+<tr class="separator:a3878116fe54421ab1d751aa45bac2e7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a844ad85ac37b587a846185a45c65fd83"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a844ad85ac37b587a846185a45c65fd83">computeValues</a> (const std::vector&lt; int &gt; &amp;data_idxs, int ln)</td></tr>
+<tr class="memdesc:a844ad85ac37b587a846185a45c65fd83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the ghost values of data_idxs on level ln from the tangential values in the ghost values and the fine values.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a844ad85ac37b587a846185a45c65fd83">More...</a><br /></td></tr>
+<tr class="separator:a844ad85ac37b587a846185a45c65fd83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44d64e894fffe36dddaafa1151951260"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a44d64e894fffe36dddaafa1151951260">computeLocalValues</a> (const std::vector&lt; int &gt; &amp;data_idxs, int ln)</td></tr>
+<tr class="memdesc:a44d64e894fffe36dddaafa1151951260"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore the stored tangential values into data_idxs on level ln, and compute the ghost values from them and the fine values. Uses no communication.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a44d64e894fffe36dddaafa1151951260">More...</a><br /></td></tr>
+<tr class="separator:a44d64e894fffe36dddaafa1151951260"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aece784dfaef6ec58bfbf678e68d2d2d3"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#aece784dfaef6ec58bfbf678e68d2d2d3">setPhysicalBoundaryConditions</a> (hier::Patch&lt; DIM &gt; &amp;patch, const double fill_time, const hier::IntVector&lt; DIM &gt; &amp;ghost_width_to_fill)=0</td></tr>
+<tr class="separator:aece784dfaef6ec58bfbf678e68d2d2d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e647ae59b0d7b45ac8e3e3072f69912"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#a4e647ae59b0d7b45ac8e3e3072f69912">preprocessRefine</a> (hier::Patch&lt; DIM &gt; &amp;fine, const hier::Patch&lt; DIM &gt; &amp;coarse, const hier::Box&lt; DIM &gt; &amp;fine_box, const hier::IntVector&lt; DIM &gt; &amp;ratio)=0</td></tr>
+<tr class="separator:a4e647ae59b0d7b45ac8e3e3072f69912"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8630858c8464794242a469bbcd48672"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#aa8630858c8464794242a469bbcd48672">postprocessRefine</a> (hier::Patch&lt; DIM &gt; &amp;fine, const hier::Patch&lt; DIM &gt; &amp;coarse, const hier::Box&lt; DIM &gt; &amp;fine_box, const hier::IntVector&lt; DIM &gt; &amp;ratio)=0</td></tr>
+<tr class="separator:aa8630858c8464794242a469bbcd48672"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a133e4c3a0b27a9cf9e97ab4b5ec33111"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#a133e4c3a0b27a9cf9e97ab4b5ec33111">preprocessRefineBoxes</a> (hier::Patch&lt; DIM &gt; &amp;fine, const hier::Patch&lt; DIM &gt; &amp;coarse, const hier::BoxList&lt; DIM &gt; &amp;fine_boxes, const hier::IntVector&lt; DIM &gt; &amp;ratio)</td></tr>
+<tr class="separator:a133e4c3a0b27a9cf9e97ab4b5ec33111"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0f7581b8c4a5daf9997bbe6f579209d"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#aa0f7581b8c4a5daf9997bbe6f579209d">postprocessRefineBoxes</a> (hier::Patch&lt; DIM &gt; &amp;fine, const hier::Patch&lt; DIM &gt; &amp;coarse, const hier::BoxList&lt; DIM &gt; &amp;fine_boxes, const hier::IntVector&lt; DIM &gt; &amp;ratio)</td></tr>
+<tr class="separator:aa0f7581b8c4a5daf9997bbe6f579209d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader">SAMRAI::xfer::RefinePatchStrategy interface.</h2></td></tr>
+<tr class="memitem:a7111b5757f6c7f11859303a40685a524"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchHierarchy.html">SAMRAI::hier::PatchHierarchy</a>&lt; NDIM &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a7111b5757f6c7f11859303a40685a524">d_hierarchy</a></td></tr>
+<tr class="separator:a7111b5757f6c7f11859303a40685a524"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40f108bb26db20f83e0abec6bb6b5c25"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a40f108bb26db20f83e0abec6bb6b5c25">d_coarsest_ln</a></td></tr>
+<tr class="separator:a40f108bb26db20f83e0abec6bb6b5c25"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20a6fc15843464debb726067bba04743"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a20a6fc15843464debb726067bba04743">d_components</a></td></tr>
+<tr class="separator:a20a6fc15843464debb726067bba04743"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85826c6d9fb2b920f07bcb14da7b341c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a85826c6d9fb2b920f07bcb14da7b341c">setPhysicalBoundaryConditions</a> (<a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;patch, double fill_time, const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt; NDIM &gt; &amp;ghost_width_to_fill) override</td></tr>
+<tr class="separator:a85826c6d9fb2b920f07bcb14da7b341c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2748857b103195a03c39dc1e9ffe9058"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt; NDIM &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a2748857b103195a03c39dc1e9ffe9058">getRefineOpStencilWidth</a> () const override</td></tr>
+<tr class="separator:a2748857b103195a03c39dc1e9ffe9058"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1031fef50f9f712cb2a4b5806b78c0af"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a1031fef50f9f712cb2a4b5806b78c0af">preprocessRefine</a> (<a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;fine, const <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;coarse, const <a class="el" href="classSAMRAI_1_1hier_1_1Box.html">SAMRAI::hier::Box</a>&lt; NDIM &gt; &amp;fine_box, const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt; NDIM &gt; &amp;ratio) override</td></tr>
+<tr class="separator:a1031fef50f9f712cb2a4b5806b78c0af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38f9b59e968cc7135e2a94f155b6b8c1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a38f9b59e968cc7135e2a94f155b6b8c1">postprocessRefine</a> (<a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;fine, const <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;coarse, const <a class="el" href="classSAMRAI_1_1hier_1_1Box.html">SAMRAI::hier::Box</a>&lt; NDIM &gt; &amp;fine_box, const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt; NDIM &gt; &amp;ratio) override</td></tr>
+<tr class="separator:a38f9b59e968cc7135e2a94f155b6b8c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93e9306533ba7b386bec8327d86ab3e0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a93e9306533ba7b386bec8327d86ab3e0">CoarseFineGhostFill</a> (const <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">CoarseFineGhostFill</a> &amp;from)=delete</td></tr>
+<tr class="separator:a93e9306533ba7b386bec8327d86ab3e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8de6bbe9068e3fc271d33e77b928008e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">CoarseFineGhostFill</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a8de6bbe9068e3fc271d33e77b928008e">operator=</a> (const <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">CoarseFineGhostFill</a> &amp;that)=delete</td></tr>
+<tr class="separator:a8de6bbe9068e3fc271d33e77b928008e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec50de0ebbaf22abd95de73d15b26585"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#aec50de0ebbaf22abd95de73d15b26585">bind</a> (<a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;comp, int data_idx)</td></tr>
+<tr class="memdesc:aec50de0ebbaf22abd95de73d15b26585"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make later calls for the component operate on the patch data index data_idx.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#aec50de0ebbaf22abd95de73d15b26585">More...</a><br /></td></tr>
+<tr class="separator:aec50de0ebbaf22abd95de73d15b26585"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf5fc3ddc747232bf961d6b55b95a588"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#aaf5fc3ddc747232bf961d6b55b95a588">buildStoredCoarseFineBoundaryValues</a> (<a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;comp, int ln)</td></tr>
+<tr class="memdesc:aaf5fc3ddc747232bf961d6b55b95a588"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create the stored values of the component on the boundary fill boxes of the coarse-fine boundary of each local patch of level ln, if they do not exist.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#aaf5fc3ddc747232bf961d6b55b95a588">More...</a><br /></td></tr>
+<tr class="separator:aaf5fc3ddc747232bf961d6b55b95a588"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a795b198577c03fd5b11a90c985af7ce0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a795b198577c03fd5b11a90c985af7ce0">store</a> (<a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;comp, int data_idx, int ln)</td></tr>
+<tr class="memdesc:a795b198577c03fd5b11a90c985af7ce0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the ghost values of data_idx on the coarse-fine boundary of level ln into the stored tangential values of the component.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a795b198577c03fd5b11a90c985af7ce0">More...</a><br /></td></tr>
+<tr class="separator:a795b198577c03fd5b11a90c985af7ce0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71178cf8656327a588f78f72168c4e21"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a71178cf8656327a588f78f72168c4e21">restore</a> (<a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;comp, int data_idx, int ln)</td></tr>
+<tr class="memdesc:a71178cf8656327a588f78f72168c4e21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the stored tangential values of the component into the ghost values of data_idx on the coarse-fine boundary of level ln.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a71178cf8656327a588f78f72168c4e21">More...</a><br /></td></tr>
+<tr class="separator:a71178cf8656327a588f78f72168c4e21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3977cf16aea4b0340706c92740fc25e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a3977cf16aea4b0340706c92740fc25e0">zero</a> (<a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;comp, int data_idx, int ln)</td></tr>
+<tr class="memdesc:a3977cf16aea4b0340706c92740fc25e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the stored tangential values of the component on level ln to zero, with the depth of data_idx.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a3977cf16aea4b0340706c92740fc25e0">More...</a><br /></td></tr>
+<tr class="separator:a3977cf16aea4b0340706c92740fc25e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ab4a00b94d33d3adbd57974f3f6fc3a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a1ab4a00b94d33d3adbd57974f3f6fc3a">computeValues</a> (<a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;comp, int data_idx, int ln)</td></tr>
+<tr class="memdesc:a1ab4a00b94d33d3adbd57974f3f6fc3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the ghost values of data_idx, a patch data index of the component, on level ln.  <a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a1ab4a00b94d33d3adbd57974f3f6fc3a">More...</a><br /></td></tr>
+<tr class="separator:a1ab4a00b94d33d3adbd57974f3f6fc3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Consider a coarse-fine interface face with normal direction d. A ghost value beside the face is computed in two steps:</p>
+<ul>
+<li>The tangential step interpolates the coarse data along the directions other than d. Its target is the position of the ghost value projected onto the first coarse ghost layer. For cell data, this position is the center of a fine cell. For side data of component a, this position is the center of a fine face. If a equals d, the faces lie in planes parallel to the interface and the step interpolates along all directions other than d. If a differs from d, the position is a half index away from the cells in direction a, and the step interpolates along the directions other than d at those positions.</li>
+<li>The normal step is the quadratic polynomial in direction d that passes through the tangential value and the fine values at depths 1 and 2. It computes the ghost values.</li>
+</ul>
+<p>A ghost value beside several interface faces is the average of the values for each face.</p>
+<p>The tangential values are the part of a coarse-fine ghost value computed from coarse data only (the coarse part). The class stores them for each local patch of each level above coarsest_ln, on the ghost cells (cell data) or ghost faces (side data) that the tangential step fills. They are obtained from the prolongation (<a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a1ef08b6d170d0b5ead57c967966c6bcc" title="Execute a schedule that prolongs coarser level data into the patch data of data_idxs,...">prolong()</a>), or set to zero for the pre-smoothing of an error that is zero (<a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a3878116fe54421ab1d751aa45bac2e7b" title="Set the stored tangential values on level ln to zero, with the depths of data_idxs.">zero()</a>). The normal step uses the current fine values, so <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a844ad85ac37b587a846185a45c65fd83" title="Compute the ghost values of data_idxs on level ln from the tangential values in the ghost values and ...">computeValues()</a> and <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a44d64e894fffe36dddaafa1151951260" title="Restore the stored tangential values into data_idxs on level ln, and compute the ghost values from th...">computeLocalValues()</a> update the ghost values without communication with the coarser level.</p>
+<p>Each object serves the components that one refine schedule fills, such as the velocity and the pressure of a Stokes solver. Each component is a CellVariable&lt;double&gt; or a SideVariable&lt;double&gt;. Every call takes the patch data indices of the components, in the order of the constructor, because the vectors that a solver passes can change from one call to the next. The patch data of each call must have a uniform ghost cell width, which may differ from that of the constructor arguments and between calls, because the tangential values are stored on the first ghost layer only. The object is the RefinePatchStrategy of the schedules that fill the patch data.</p>
+<p>Usage in a solver that fills a level after a prolongation, and in later sweeps: </p><div class="fragment"><div class="line"><a class="code" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ae09e3a69818e65e6d995f80ebb06fc4a">CoarseFineGhostFill</a> <a class="code" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ab058b2346b54c31a50f57616141940ea">fill</a>(hierarchy, coarsest_ln, finest_ln, { U_scratch_idx, P_scratch_idx });</div>
+<div class="line"><span class="comment">// The schedule has fill as a patch strategy.</span></div>
+<div class="line"><a class="code" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ab058b2346b54c31a50f57616141940ea">fill</a>.prolong({ U_scratch_idx, P_scratch_idx }, ln, *prolongation_schedule, time);</div>
+<div class="line">...</div>
+<div class="line">fill.zero({ U_error_idx, P_error_idx }, ln); <span class="comment">// when smoothing an error that is zero</span></div>
+<div class="line"><a class="code" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ab058b2346b54c31a50f57616141940ea">fill</a>.computeValues({ U_error_idx, P_error_idx }, ln);</div>
+<div class="line"><span class="comment">// The sweeps after the first one refill the ghost cells of the error on the same level.</span></div>
+<div class="line"><a class="code" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ab058b2346b54c31a50f57616141940ea">fill</a>.refill({ U_error_idx, P_error_idx }, ln, *same_level_schedule, time);</div>
+<div class="ttc" id="aclassIBTK_1_1detail_1_1CoarseFineGhostFill_html_ab058b2346b54c31a50f57616141940ea"><div class="ttname"><a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ab058b2346b54c31a50f57616141940ea">IBTK::detail::CoarseFineGhostFill::fill</a></div><div class="ttdeci">void fill(const std::vector&lt; int &gt; &amp;data_idxs, int ln, SAMRAI::xfer::RefineSchedule&lt; NDIM &gt; &amp;schedule, double time)</div><div class="ttdoc">Fill the ghost values of data_idxs on level ln from the next coarser level.</div></div>
+<div class="ttc" id="aclassIBTK_1_1detail_1_1CoarseFineGhostFill_html_ae09e3a69818e65e6d995f80ebb06fc4a"><div class="ttname"><a href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#ae09e3a69818e65e6d995f80ebb06fc4a">IBTK::detail::CoarseFineGhostFill::CoarseFineGhostFill</a></div><div class="ttdeci">CoarseFineGhostFill(SAMRAI::tbox::Pointer&lt; SAMRAI::hier::PatchHierarchy&lt; NDIM &gt;&gt; hierarchy, int coarsest_ln, int finest_ln, const std::vector&lt; int &gt; &amp;data_idxs)</div><div class="ttdoc">Constructor.</div></div>
+</div><!-- fragment --><dl class="section note"><dt>Note</dt><dd><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a7ca8105722311c402ba55065ed566314" title="Fill the ghost values of data_idxs on level ln with a schedule that does not interpolate from the nex...">refill()</a> and <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a44d64e894fffe36dddaafa1151951260" title="Restore the stored tangential values into data_idxs on level ln, and compute the ghost values from th...">computeLocalValues()</a> use the tangential values of the most recent <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a1ef08b6d170d0b5ead57c967966c6bcc" title="Execute a schedule that prolongs coarser level data into the patch data of data_idxs,...">prolong()</a> or <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a3878116fe54421ab1d751aa45bac2e7b" title="Set the stored tangential values on level ln to zero, with the depths of data_idxs.">zero()</a> on the level, and require that one of them has been called. <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a844ad85ac37b587a846185a45c65fd83" title="Compute the ghost values of data_idxs on level ln from the tangential values in the ghost values and ...">computeValues()</a> uses the tangential values that are in the ghost values of its patch data. The object is valid only for the hierarchy at its construction; construct a new object after the hierarchy changes. </dd></dl>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ae09e3a69818e65e6d995f80ebb06fc4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae09e3a69818e65e6d995f80ebb06fc4a">&#9670;&nbsp;</a></span>CoarseFineGhostFill() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">IBTK::detail::CoarseFineGhostFill::CoarseFineGhostFill </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1hier_1_1PatchHierarchy.html">SAMRAI::hier::PatchHierarchy</a>&lt; NDIM &gt;&gt;&#160;</td>
+          <td class="paramname"><em>hierarchy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>coarsest_ln</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>finest_ln</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>data_idxs</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hierarchy</td><td>The patch hierarchy. </td></tr>
+    <tr><td class="paramname">coarsest_ln</td><td>The coarsest level number. Levels above coarsest_ln are filled from the next coarser level. </td></tr>
+    <tr><td class="paramname">finest_ln</td><td>The finest level number. </td></tr>
+    <tr><td class="paramname">data_idxs</td><td>One patch data index for each component, of a CellVariable&lt;double&gt; or SideVariable&lt;double&gt; with uniform ghost cell width. The indices determine the data layouts of the components and are not stored. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aee3c0a68c8b82142752a2815da25cad7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee3c0a68c8b82142752a2815da25cad7">&#9670;&nbsp;</a></span>~CoarseFineGhostFill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">IBTK::detail::CoarseFineGhostFill::~CoarseFineGhostFill </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a93e9306533ba7b386bec8327d86ab3e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93e9306533ba7b386bec8327d86ab3e0">&#9670;&nbsp;</a></span>CoarseFineGhostFill() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IBTK::detail::CoarseFineGhostFill::CoarseFineGhostFill </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">CoarseFineGhostFill</a> &amp;&#160;</td>
+          <td class="paramname"><em>from</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ab058b2346b54c31a50f57616141940ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab058b2346b54c31a50f57616141940ea">&#9670;&nbsp;</a></span>fill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::fill </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>data_idxs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1xfer_1_1RefineSchedule.html">SAMRAI::xfer::RefineSchedule</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>schedule</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>time</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Executes the schedule, which must have this object as a patch strategy and data_idxs as destinations, and then computes the ghost values with <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a844ad85ac37b587a846185a45c65fd83" title="Compute the ghost values of data_idxs on level ln from the tangential values in the ghost values and ...">computeValues()</a>. The level may be coarsest_ln, where the schedule contains no coarse-fine interface. </p>
+
+</div>
+</div>
+<a id="a1ef08b6d170d0b5ead57c967966c6bcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ef08b6d170d0b5ead57c967966c6bcc">&#9670;&nbsp;</a></span>prolong()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::prolong </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>data_idxs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1xfer_1_1RefineSchedule.html">SAMRAI::xfer::RefineSchedule</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>schedule</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>time</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Does not compute the normal step. </p>
+
+</div>
+</div>
+<a id="a7ca8105722311c402ba55065ed566314"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ca8105722311c402ba55065ed566314">&#9670;&nbsp;</a></span>refill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::refill </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>data_idxs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1xfer_1_1RefineSchedule.html">SAMRAI::xfer::RefineSchedule</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>schedule</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>time</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Restores the stored tangential values, executes the schedule, and then computes the ghost values with <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html#a844ad85ac37b587a846185a45c65fd83" title="Compute the ghost values of data_idxs on level ln from the tangential values in the ghost values and ...">computeValues()</a>. </p>
+
+</div>
+</div>
+<a id="a3878116fe54421ab1d751aa45bac2e7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3878116fe54421ab1d751aa45bac2e7b">&#9670;&nbsp;</a></span>zero() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::zero </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>data_idxs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a844ad85ac37b587a846185a45c65fd83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a844ad85ac37b587a846185a45c65fd83">&#9670;&nbsp;</a></span>computeValues() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::computeValues </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>data_idxs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a44d64e894fffe36dddaafa1151951260"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44d64e894fffe36dddaafa1151951260">&#9670;&nbsp;</a></span>computeLocalValues()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::computeLocalValues </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>data_idxs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a85826c6d9fb2b920f07bcb14da7b341c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85826c6d9fb2b920f07bcb14da7b341c">&#9670;&nbsp;</a></span>setPhysicalBoundaryConditions() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::setPhysicalBoundaryConditions </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>patch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>fill_time</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>ghost_width_to_fill</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2748857b103195a03c39dc1e9ffe9058"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2748857b103195a03c39dc1e9ffe9058">&#9670;&nbsp;</a></span>getRefineOpStencilWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt;NDIM&gt; IBTK::detail::CoarseFineGhostFill::getRefineOpStencilWidth </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Pure virtual function to return maximum stencil width needed over user-defined data interpolation operations. This is needed to determine the correct interpolation data dependencies. </p>
+
+<p>Implements <a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html#a92c93cfbcc150cd3ba647f510a102d17">SAMRAI::xfer::RefinePatchStrategy&lt; NDIM &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a1031fef50f9f712cb2a4b5806b78c0af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1031fef50f9f712cb2a4b5806b78c0af">&#9670;&nbsp;</a></span>preprocessRefine() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::preprocessRefine </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>coarse</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Box.html">SAMRAI::hier::Box</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine_box</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>ratio</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a38f9b59e968cc7135e2a94f155b6b8c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38f9b59e968cc7135e2a94f155b6b8c1">&#9670;&nbsp;</a></span>postprocessRefine() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::postprocessRefine </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">SAMRAI::hier::Patch</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>coarse</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Box.html">SAMRAI::hier::Box</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine_box</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">SAMRAI::hier::IntVector</a>&lt; NDIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>ratio</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8de6bbe9068e3fc271d33e77b928008e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8de6bbe9068e3fc271d33e77b928008e">&#9670;&nbsp;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">CoarseFineGhostFill</a>&amp; IBTK::detail::CoarseFineGhostFill::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIBTK_1_1detail_1_1CoarseFineGhostFill.html">CoarseFineGhostFill</a> &amp;&#160;</td>
+          <td class="paramname"><em>that</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aec50de0ebbaf22abd95de73d15b26585"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec50de0ebbaf22abd95de73d15b26585">&#9670;&nbsp;</a></span>bind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::bind </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;&#160;</td>
+          <td class="paramname"><em>comp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>data_idx</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaf5fc3ddc747232bf961d6b55b95a588"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf5fc3ddc747232bf961d6b55b95a588">&#9670;&nbsp;</a></span>buildStoredCoarseFineBoundaryValues()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::buildStoredCoarseFineBoundaryValues </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;&#160;</td>
+          <td class="paramname"><em>comp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a795b198577c03fd5b11a90c985af7ce0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a795b198577c03fd5b11a90c985af7ce0">&#9670;&nbsp;</a></span>store()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::store </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;&#160;</td>
+          <td class="paramname"><em>comp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>data_idx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a71178cf8656327a588f78f72168c4e21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71178cf8656327a588f78f72168c4e21">&#9670;&nbsp;</a></span>restore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::restore </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;&#160;</td>
+          <td class="paramname"><em>comp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>data_idx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3977cf16aea4b0340706c92740fc25e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3977cf16aea4b0340706c92740fc25e0">&#9670;&nbsp;</a></span>zero() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::zero </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;&#160;</td>
+          <td class="paramname"><em>comp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>data_idx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1ab4a00b94d33d3adbd57974f3f6fc3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ab4a00b94d33d3adbd57974f3f6fc3a">&#9670;&nbsp;</a></span>computeValues() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBTK::detail::CoarseFineGhostFill::computeValues </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a> &amp;&#160;</td>
+          <td class="paramname"><em>comp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>data_idx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aece784dfaef6ec58bfbf678e68d2d2d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aece784dfaef6ec58bfbf678e68d2d2d3">&#9670;&nbsp;</a></span>setPhysicalBoundaryConditions() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy</a>&lt; DIM &gt;::setPhysicalBoundaryConditions </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">hier::Patch</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>patch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const double&#160;</td>
+          <td class="paramname"><em>fill_time</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">hier::IntVector</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>ghost_width_to_fill</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Pure virtual function to set data associated with the given list of patch data indices at patch boundaries that intersect the physical domain boundary. The specific boundary conditions are determined by the user. The patch data components set in this routine correspond to the "scratch" components specified in calls to the registerRefine() function in the RefineAlgorithm&lt;DIM&gt; class.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">patch</td><td>hier::Patch on which to fill boundary data. </td></tr>
+    <tr><td class="paramname">fill_time</td><td>Double simulation time for boundary filling. </td></tr>
+    <tr><td class="paramname">ghost_width_to_fill</td><td>Integer vector describing maximum ghost width to fill over all registered scratch components. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4e647ae59b0d7b45ac8e3e3072f69912"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e647ae59b0d7b45ac8e3e3072f69912">&#9670;&nbsp;</a></span>preprocessRefine() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy</a>&lt; DIM &gt;::preprocessRefine </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">hier::Patch</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">hier::Patch</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>coarse</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Box.html">hier::Box</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine_box</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">hier::IntVector</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>ratio</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Pure virtual function to perform user-defined preprocess data refine operations. This member function is called before standard refine operations (expressed using concrete subclasses of the RefineOperator&lt;DIM&gt; base class). The preprocess function must refine data from the scratch components of the coarse patch into the scratch components of the fine patch on the specified fine box region. Recall that the scratch components are specified in calls to the registerRefine() function in the RefineAlgorithm&lt;DIM&gt; class.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fine</td><td>Fine patch containing destination data. </td></tr>
+    <tr><td class="paramname">coarse</td><td>Coarse patch containing source data. </td></tr>
+    <tr><td class="paramname">fine_box</td><td>hier::Box region on fine patch into which data is refined. </td></tr>
+    <tr><td class="paramname">ratio</td><td>Integer vector containing ratio relating index space between coarse and fine patches. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa8630858c8464794242a469bbcd48672"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8630858c8464794242a469bbcd48672">&#9670;&nbsp;</a></span>postprocessRefine() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy</a>&lt; DIM &gt;::postprocessRefine </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">hier::Patch</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">hier::Patch</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>coarse</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Box.html">hier::Box</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine_box</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">hier::IntVector</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>ratio</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Pure virtual function to perform user-defined postprocess data refine operations. This member function is called after standard refine operations (expressed using concrete subclasses of the RefineOperator&lt;DIM&gt; base class). The postprocess function must refine data from the scratch components of the coarse patch into the scratch components of the fine patch on the specified fine box region. Recall that the scratch components are specified in calls to the registerRefine() function in the RefineAlgorithm&lt;DIM&gt; class.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fine</td><td>Fine patch containing destination data. </td></tr>
+    <tr><td class="paramname">coarse</td><td>Coarse patch containing source data. </td></tr>
+    <tr><td class="paramname">fine_box</td><td>hier::Box region on fine patch into which data is refined. </td></tr>
+    <tr><td class="paramname">ratio</td><td>Integer vector containing ratio relating index space between coarse and fine patches. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a133e4c3a0b27a9cf9e97ab4b5ec33111"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a133e4c3a0b27a9cf9e97ab4b5ec33111">&#9670;&nbsp;</a></span>preprocessRefineBoxes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy</a>&lt; DIM &gt;::preprocessRefineBoxes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">hier::Patch</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">hier::Patch</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>coarse</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1BoxList.html">hier::BoxList</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine_boxes</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">hier::IntVector</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>ratio</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Virtual function to perform user-defined refine operations. This member function is called before standard refining operations (expressed using concrete subclasses of the RefineOperator&lt;DIM&gt; base class). The preprocess function must refine data from the scratch components of the coarse patch into the scratch components of the fine patch on the specified fine box regions.</p>
+<p>Typically, only the pure virtual members of this class are implemented in user-defined subclasses of this base class. This version of the preprocess function operates on an entire box list. By default, this version simply loops over the box list and calls the single-box version, which is a pure virtual function.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fine</td><td>Fine patch containing destination data. </td></tr>
+    <tr><td class="paramname">coarse</td><td>Coarse patch containing source data. </td></tr>
+    <tr><td class="paramname">fine_boxes</td><td>tbox::List of box regions on fine patch into which data is refined. </td></tr>
+    <tr><td class="paramname">ratio</td><td>Integer vector containing ratio relating index space between coarse and fine patches. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa0f7581b8c4a5daf9997bbe6f579209d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0f7581b8c4a5daf9997bbe6f579209d">&#9670;&nbsp;</a></span>postprocessRefineBoxes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void <a class="el" href="classSAMRAI_1_1xfer_1_1RefinePatchStrategy.html">SAMRAI::xfer::RefinePatchStrategy</a>&lt; DIM &gt;::postprocessRefineBoxes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">hier::Patch</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1Patch.html">hier::Patch</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>coarse</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1BoxList.html">hier::BoxList</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>fine_boxes</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSAMRAI_1_1hier_1_1IntVector.html">hier::IntVector</a>&lt; DIM &gt; &amp;&#160;</td>
+          <td class="paramname"><em>ratio</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Virtual function to perform user-defined refine operations. This member function is called after standard refining operations (expressed using concrete subclasses of the RefineOperator&lt;DIM&gt; base class). The postprocess function must refine data from the scratch components of the coarse patch into the scratch components of the fine patch on the specified fine box regions.</p>
+<p>Typically, only the pure virtual members of this class are implemented in user-defined subclasses of this base class. This version of the postprocess function operates on an entire box list. By default, this version simply loops over the box list and calls the single-box version, which is a pure virtual function.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fine</td><td>Fine patch containing destination data. </td></tr>
+    <tr><td class="paramname">coarse</td><td>Coarse patch containing source data. </td></tr>
+    <tr><td class="paramname">fine_boxes</td><td>tbox::List of box regions on fine patch into which data is refined. </td></tr>
+    <tr><td class="paramname">ratio</td><td>Integer vector containing ratio relating index space between coarse and fine patches. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a7111b5757f6c7f11859303a40685a524"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7111b5757f6c7f11859303a40685a524">&#9670;&nbsp;</a></span>d_hierarchy</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt;<a class="el" href="classSAMRAI_1_1hier_1_1PatchHierarchy.html">SAMRAI::hier::PatchHierarchy</a>&lt;NDIM&gt; &gt; IBTK::detail::CoarseFineGhostFill::d_hierarchy</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a40f108bb26db20f83e0abec6bb6b5c25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40f108bb26db20f83e0abec6bb6b5c25">&#9670;&nbsp;</a></span>d_coarsest_ln</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int IBTK::detail::CoarseFineGhostFill::d_coarsest_ln</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a20a6fc15843464debb726067bba04743"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20a6fc15843464debb726067bba04743">&#9670;&nbsp;</a></span>d_components</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structIBTK_1_1detail_1_1CoarseFineGhostFill_1_1Component.html">Component</a>&gt; IBTK::detail::CoarseFineGhostFill::d_components</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>ibtk/include/ibtk/private/<a class="el" href="CoarseFineGhostFill_8h.html">CoarseFineGhostFill.h</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>
