@@ -249,6 +249,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a1a9a1beaa88be156ab0f1bea055ae491"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab6984c058bd3ab57103e9077f6bda238"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1INSVCStaggeredNonConservativeHierarchyIntegrator.html#ab6984c058bd3ab57103e9077f6bda238">setTransportedMassDensityVariable</a> (<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1pdat_1_1CellVariable.html">SAMRAI::pdat::CellVariable</a>&lt; NDIM, double &gt;&gt; rho_adv_diff_var, unsigned int adv_diff_idx=0)</td></tr>
 <tr class="separator:ab6984c058bd3ab57103e9077f6bda238"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1de4fc5e9aeb1908dc18e8e82d215d5b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1INSVCStaggeredNonConservativeHierarchyIntegrator.html#a1de4fc5e9aeb1908dc18e8e82d215d5b">registerBrinkmanPenalizationStrategy</a> (<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBAMR_1_1BrinkmanPenalizationStrategy.html">IBAMR::BrinkmanPenalizationStrategy</a> &gt; brinkman_force) override</td></tr>
+<tr class="memdesc:a1de4fc5e9aeb1908dc18e8e82d215d5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop with an error. This integrator does not apply Brinkman penalization; use <a class="el" href="classIBAMR_1_1INSVCStaggeredConservativeHierarchyIntegrator.html" title="Class INSVCStaggeredConservativeHierarchyIntegrator provides a staggered-grid solver for the incompre...">INSVCStaggeredConservativeHierarchyIntegrator</a> instead.  <a href="classIBAMR_1_1INSVCStaggeredNonConservativeHierarchyIntegrator.html#a1de4fc5e9aeb1908dc18e8e82d215d5b">More...</a><br /></td></tr>
+<tr class="separator:a1de4fc5e9aeb1908dc18e8e82d215d5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6d72cc72f8cecbd558698a5319523a35"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBAMR_1_1ConvectiveOperator.html">ConvectiveOperator</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1INSVCStaggeredHierarchyIntegrator.html#a6d72cc72f8cecbd558698a5319523a35">getConvectiveOperator</a> () override</td></tr>
 <tr class="separator:a6d72cc72f8cecbd558698a5319523a35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a53ff6d6fb49b3ad46fb4c48556db97a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1PoissonSolver.html">IBTK::PoissonSolver</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1INSVCStaggeredHierarchyIntegrator.html#a53ff6d6fb49b3ad46fb4c48556db97a6">getVelocitySubdomainSolver</a> () override</td></tr>
@@ -279,9 +282,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a096ebd5b0a008bbc9456252fcefc8c00"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1INSVCStaggeredHierarchyIntegrator.html#a096ebd5b0a008bbc9456252fcefc8c00">registerResetFluidViscosityFcn</a> (<a class="el" href="classIBAMR_1_1INSVCStaggeredHierarchyIntegrator.html#a98c69c36e094be5517ce1a372e581675">ResetFluidPropertiesFcnPtr</a> callback, void *ctx)</td></tr>
 <tr class="memdesc:a096ebd5b0a008bbc9456252fcefc8c00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register function to reset fluid viscosity.  <a href="classIBAMR_1_1INSVCStaggeredHierarchyIntegrator.html#a096ebd5b0a008bbc9456252fcefc8c00">More...</a><br /></td></tr>
 <tr class="separator:a096ebd5b0a008bbc9456252fcefc8c00"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a032961c610d6d98c52a8428455eb95a1"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1INSVCStaggeredHierarchyIntegrator.html#a032961c610d6d98c52a8428455eb95a1">registerBrinkmanPenalizationStrategy</a> (<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBAMR_1_1BrinkmanPenalizationStrategy.html">IBAMR::BrinkmanPenalizationStrategy</a> &gt; brinkman_force)</td></tr>
-<tr class="memdesc:a032961c610d6d98c52a8428455eb95a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register <a class="el" href="classIBAMR_1_1BrinkmanPenalizationStrategy.html" title="BrinkmanPenalizationStrategy is an abstract class that provides an interface to implement Brinkman pe...">BrinkmanPenalizationStrategy</a> objects to add Brinkman penalization term in the momentum equation.  <a href="classIBAMR_1_1INSVCStaggeredHierarchyIntegrator.html#a032961c610d6d98c52a8428455eb95a1">More...</a><br /></td></tr>
-<tr class="separator:a032961c610d6d98c52a8428455eb95a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0085747c1f166ca1aaf22ff238050ab8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1INSVCStaggeredHierarchyIntegrator.html#a0085747c1f166ca1aaf22ff238050ab8">registerMassDensityInitialConditions</a> (<a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1CartGridFunction.html">IBTK::CartGridFunction</a> &gt; rho_init_fcn)</td></tr>
 <tr class="memdesc:a0085747c1f166ca1aaf22ff238050ab8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Supply initial conditions for the density field, if maintained by the fluid integrator.  <a href="classIBAMR_1_1INSVCStaggeredHierarchyIntegrator.html#a0085747c1f166ca1aaf22ff238050ab8">More...</a><br /></td></tr>
 <tr class="separator:a0085747c1f166ca1aaf22ff238050ab8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1962,6 +1962,34 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a1de4fc5e9aeb1908dc18e8e82d215d5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1de4fc5e9aeb1908dc18e8e82d215d5b">&#9670;&nbsp;</a></span>registerBrinkmanPenalizationStrategy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void IBAMR::INSVCStaggeredNonConservativeHierarchyIntegrator::registerBrinkmanPenalizationStrategy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBAMR_1_1BrinkmanPenalizationStrategy.html">IBAMR::BrinkmanPenalizationStrategy</a> &gt;&#160;</td>
+          <td class="paramname"><em>brinkman_force</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reimplemented from <a class="el" href="classIBAMR_1_1INSVCStaggeredHierarchyIntegrator.html#a032961c610d6d98c52a8428455eb95a1">IBAMR::INSVCStaggeredHierarchyIntegrator</a>.</p>
+
+</div>
+</div>
 <a id="a9847552d833681e81c20dd7e973e7eef"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9847552d833681e81c20dd7e973e7eef">&#9670;&nbsp;</a></span>integrateHierarchySpecialized()</h2>
 
@@ -2840,32 +2868,6 @@ Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel">inherited</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a032961c610d6d98c52a8428455eb95a1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a032961c610d6d98c52a8428455eb95a1">&#9670;&nbsp;</a></span>registerBrinkmanPenalizationStrategy()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">virtual void IBAMR::INSVCStaggeredHierarchyIntegrator::registerBrinkmanPenalizationStrategy </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBAMR_1_1BrinkmanPenalizationStrategy.html">IBAMR::BrinkmanPenalizationStrategy</a> &gt;&#160;</td>
-          <td class="paramname"><em>brinkman_force</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">inherited</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
