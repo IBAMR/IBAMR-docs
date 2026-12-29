@@ -3408,7 +3408,7 @@ The value d_patch_association_cfl, which determines how frequently we regrid pur
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Convenience function that reinitializes the patch-to-element mappings on all relevant FEDataManagers (i.e., for all parts and, if enabled, on the scratch hierarchy). </p>
+<p>Convenience function that reinitializes the patch-to-element mappings on all relevant FEDataManagers (i.e., for all parts and, if enabled, on the scratch hierarchy) and discards the IB ghosted vectors, whose ghost entries depend on those mappings. </p>
 
 </div>
 </div>
