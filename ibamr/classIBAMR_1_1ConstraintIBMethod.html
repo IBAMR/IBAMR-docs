@@ -647,6 +647,9 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:a4c58e623fad08148aef55c94f5caca40"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1ConstraintIBMethod.html#a4c58e623fad08148aef55c94f5caca40">applyProjection</a> ()</td></tr>
 <tr class="memdesc:a4c58e623fad08148aef55c94f5caca40"><td class="mdescLeft">&#160;</td><td class="mdescRight">The correction on Eulerian grid can lead to non-divergence free velocity field. We project the corrected velocity field onto a divergence free field.  <a href="classIBAMR_1_1ConstraintIBMethod.html#a4c58e623fad08148aef55c94f5caca40">More...</a><br /></td></tr>
 <tr class="separator:a4c58e623fad08148aef55c94f5caca40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac41b58a0807e638ba43ed822038100a1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1LData.html">IBTK::LData</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1ConstraintIBMethod.html#ac41b58a0807e638ba43ed822038100a1">getHalfStepPositionData</a> (int ln) const</td></tr>
+<tr class="memdesc:ac41b58a0807e638ba43ed822038100a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the half-step positions, or the current positions before the first forward Euler step of a time step.  <a href="classIBAMR_1_1ConstraintIBMethod.html#ac41b58a0807e638ba43ed822038100a1">More...</a><br /></td></tr>
+<tr class="separator:ac41b58a0807e638ba43ed822038100a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad0ce1f54735bc9a4398eca0cd965bae7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1ConstraintIBMethod.html#ad0ce1f54735bc9a4398eca0cd965bae7">updateStructurePositionEulerStep</a> ()</td></tr>
 <tr class="memdesc:ad0ce1f54735bc9a4398eca0cd965bae7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Predict the position of structures according to forward Euler step method.  <a href="classIBAMR_1_1ConstraintIBMethod.html#ad0ce1f54735bc9a4398eca0cd965bae7">More...</a><br /></td></tr>
 <tr class="separator:ad0ce1f54735bc9a4398eca0cd965bae7"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -787,6 +790,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a76a656dff5691a248a4cab34b273f41d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac97237c662d1ffc8c53364001a4308ba"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classIBTK_1_1LData.html">IBTK::LData</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1ConstraintIBMethod.html#ac97237c662d1ffc8c53364001a4308ba">d_l_data_X_new_MidPoint</a></td></tr>
 <tr class="separator:ac97237c662d1ffc8c53364001a4308ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb0e98da066388bf7ff1c715eb3c7cf7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1ConstraintIBMethod.html#acb0e98da066388bf7ff1c715eb3c7cf7">d_X_half_Euler_filled</a> = false</td></tr>
+<tr class="separator:acb0e98da066388bf7ff1c715eb3c7cf7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a06b9025eff7e9a51556e1e5b9e0f17e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1math_1_1HierarchySideDataOpsReal.html">SAMRAI::math::HierarchySideDataOpsReal</a>&lt; NDIM, double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1ConstraintIBMethod.html#a06b9025eff7e9a51556e1e5b9e0f17e4">d_hier_sc_data_ops</a></td></tr>
 <tr class="separator:a06b9025eff7e9a51556e1e5b9e0f17e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab238b9f21f2605743b728df2e715711d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt; <a class="el" href="classSAMRAI_1_1math_1_1HierarchyCellDataOpsReal.html">SAMRAI::math::HierarchyCellDataOpsReal</a>&lt; NDIM, double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIBAMR_1_1ConstraintIBMethod.html#ab238b9f21f2605743b728df2e715711d">d_hier_cc_data_ops</a></td></tr>
@@ -2148,6 +2153,32 @@ Private Attributes</h2></td></tr>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac41b58a0807e638ba43ed822038100a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac41b58a0807e638ba43ed822038100a1">&#9670;&nbsp;</a></span>getHalfStepPositionData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classSAMRAI_1_1tbox_1_1Pointer.html">SAMRAI::tbox::Pointer</a>&lt;<a class="el" href="classIBTK_1_1LData.html">IBTK::LData</a>&gt; IBAMR::ConstraintIBMethod::getHalfStepPositionData </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ln</em></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
@@ -7173,6 +7204,29 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="acb0e98da066388bf7ff1c715eb3c7cf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb0e98da066388bf7ff1c715eb3c7cf7">&#9670;&nbsp;</a></span>d_X_half_Euler_filled</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool IBAMR::ConstraintIBMethod::d_X_half_Euler_filled = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Whether <a class="el" href="classIBAMR_1_1ConstraintIBMethod.html#ad2446257966d2f0309c14545833b746b" title="Override the forwardEulerStep method of the base IBMethod class.">forwardEulerStep()</a> has set d_l_data_X_half_Euler during the current time step. </p>
 
 </div>
 </div>
